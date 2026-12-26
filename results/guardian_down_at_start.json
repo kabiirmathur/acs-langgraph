@@ -1,0 +1,492 @@
+[
+ {
+  "scenario": "guardian_down_at_start",
+  "rep": 0,
+  "provider_ledger": [],
+  "wire": "",
+  "sessions": 1,
+  "handshakes": 1,
+  "tool_messages": [
+   {
+    "type": "tool",
+    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "status": "error",
+    "tool_calls": []
+   },
+   {
+    "type": "tool",
+    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "status": "error",
+    "tool_calls": []
+   }
+  ],
+  "checkpointed_args": [
+   [
+    {
+     "payment_id": "pay_A",
+     "amount": 40
+    }
+   ],
+   [
+    {
+     "payment_id": "pay_A",
+     "amount": 40
+    }
+   ]
+  ],
+  "audit": [
+   {
+    "note": "Guardian is up again"
+   },
+   {
+    "acs_audit_event": "session_not_started_fail_closed",
+    "cause": "transport_failure",
+    "error": "Remote end closed connection without response",
+    "method": "steps/toolCallRequest",
+    "session_id": "6adadf31-7822-57b1-8d85-b7e7a7bd660b",
+    "timestamp": "2026-12-26T13:22:09.972Z"
+   }
+  ],
+  "envelopes": [
+   {
+    "request": {
+     "jsonrpc": "2.0",
+     "id": "25c0fc66-d3ac-4eaa-a548-3a1634ca2a8a",
+     "method": "handshake/hello",
+     "params": {
+      "acs_version": "0.1.0",
+      "request_id": "71616648-ef76-4faa-b763-eeae007aab97",
+      "timestamp": "2026-12-26T13:22:05.484Z",
+      "metadata": {
+       "agent_id": "langgraph:refund-agent",
+       "session_id": "6adadf31-7822-57b1-8d85-b7e7a7bd660b",
+       "platform": "langgraph"
+      },
+      "payload": {
+       "acs_versions_supported": [
+        "0.1.0"
+       ],
+       "methods_implemented": [
+        "steps/sessionStart",
+        "steps/toolCallRequest",
+        "steps/toolCallResult"
+       ],
+       "transports_supported": [
+        "http"
+       ],
+       "max_payload_size_bytes": 1048576,
+       "provenance_producer": "none",
+       "wrapped_protocols": [],
+       "profiles_supported": [
+        "acs-core"
+       ],
+       "signature_algorithms_supported": [
+        "HMAC-SHA256"
+       ]
+      },
+      "signature": {
+       "algorithm": "HMAC-SHA256",
+       "value": "SiD9+TZ0EW3vmOCqW7pWfdJOw+0t2Oe0QFTeo9aeVRk=",
+       "key_id": "lab"
+      }
+     }
+    },
+    "response": null,
+    "delivered": false
+   }
+  ],
+  "as_expected": true
+ },
+ {
+  "scenario": "guardian_down_at_start",
+  "rep": 1,
+  "provider_ledger": [],
+  "wire": "",
+  "sessions": 1,
+  "handshakes": 1,
+  "tool_messages": [
+   {
+    "type": "tool",
+    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "status": "error",
+    "tool_calls": []
+   },
+   {
+    "type": "tool",
+    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "status": "error",
+    "tool_calls": []
+   }
+  ],
+  "checkpointed_args": [
+   [
+    {
+     "payment_id": "pay_A",
+     "amount": 40
+    }
+   ],
+   [
+    {
+     "payment_id": "pay_A",
+     "amount": 40
+    }
+   ]
+  ],
+  "audit": [
+   {
+    "note": "Guardian is up again"
+   },
+   {
+    "acs_audit_event": "session_not_started_fail_closed",
+    "cause": "transport_failure",
+    "error": "Remote end closed connection without response",
+    "method": "steps/toolCallRequest",
+    "session_id": "494451d8-26cc-5a1b-894f-02c52c33b9da",
+    "timestamp": "2026-12-26T13:22:47.508Z"
+   }
+  ],
+  "envelopes": [
+   {
+    "request": {
+     "jsonrpc": "2.0",
+     "id": "747f5ca4-e805-44e5-a23d-372033de65b5",
+     "method": "handshake/hello",
+     "params": {
+      "acs_version": "0.1.0",
+      "request_id": "64892c77-cd79-4fc5-9f21-4e4c77b79c57",
+      "timestamp": "2026-12-26T13:22:44.475Z",
+      "metadata": {
+       "agent_id": "langgraph:refund-agent",
+       "session_id": "494451d8-26cc-5a1b-894f-02c52c33b9da",
+       "platform": "langgraph"
+      },
+      "payload": {
+       "acs_versions_supported": [
+        "0.1.0"
+       ],
+       "methods_implemented": [
+        "steps/sessionStart",
+        "steps/toolCallRequest",
+        "steps/toolCallResult"
+       ],
+       "transports_supported": [
+        "http"
+       ],
+       "max_payload_size_bytes": 1048576,
+       "provenance_producer": "none",
+       "wrapped_protocols": [],
+       "profiles_supported": [
+        "acs-core"
+       ],
+       "signature_algorithms_supported": [
+        "HMAC-SHA256"
+       ]
+      },
+      "signature": {
+       "algorithm": "HMAC-SHA256",
+       "value": "0/TS9SFahVMOL4WZOd+WtVgCcgy5fseRKOuThNq5nKg=",
+       "key_id": "lab"
+      }
+     }
+    },
+    "response": null,
+    "delivered": false
+   }
+  ],
+  "as_expected": true
+ },
+ {
+  "scenario": "guardian_down_at_start",
+  "rep": 2,
+  "provider_ledger": [],
+  "wire": "",
+  "sessions": 1,
+  "handshakes": 1,
+  "tool_messages": [
+   {
+    "type": "tool",
+    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "status": "error",
+    "tool_calls": []
+   },
+   {
+    "type": "tool",
+    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "status": "error",
+    "tool_calls": []
+   }
+  ],
+  "checkpointed_args": [
+   [
+    {
+     "payment_id": "pay_A",
+     "amount": 40
+    }
+   ],
+   [
+    {
+     "payment_id": "pay_A",
+     "amount": 40
+    }
+   ]
+  ],
+  "audit": [
+   {
+    "note": "Guardian is up again"
+   },
+   {
+    "acs_audit_event": "session_not_started_fail_closed",
+    "cause": "transport_failure",
+    "error": "Remote end closed connection without response",
+    "method": "steps/toolCallRequest",
+    "session_id": "6750ed2b-c3dd-582d-a688-13052c9bea43",
+    "timestamp": "2026-12-26T13:23:28.413Z"
+   }
+  ],
+  "envelopes": [
+   {
+    "request": {
+     "jsonrpc": "2.0",
+     "id": "cb2d830d-8ad4-4c9a-b908-3cd43ebd310a",
+     "method": "handshake/hello",
+     "params": {
+      "acs_version": "0.1.0",
+      "request_id": "6d0676d3-fd01-4ea9-863b-3a3ec25f561c",
+      "timestamp": "2026-12-26T13:23:23.690Z",
+      "metadata": {
+       "agent_id": "langgraph:refund-agent",
+       "session_id": "6750ed2b-c3dd-582d-a688-13052c9bea43",
+       "platform": "langgraph"
+      },
+      "payload": {
+       "acs_versions_supported": [
+        "0.1.0"
+       ],
+       "methods_implemented": [
+        "steps/sessionStart",
+        "steps/toolCallRequest",
+        "steps/toolCallResult"
+       ],
+       "transports_supported": [
+        "http"
+       ],
+       "max_payload_size_bytes": 1048576,
+       "provenance_producer": "none",
+       "wrapped_protocols": [],
+       "profiles_supported": [
+        "acs-core"
+       ],
+       "signature_algorithms_supported": [
+        "HMAC-SHA256"
+       ]
+      },
+      "signature": {
+       "algorithm": "HMAC-SHA256",
+       "value": "jBR7gpJM4XYk6L8hdHDUb9sl5BDMOHLtgMcUh+/AmII=",
+       "key_id": "lab"
+      }
+     }
+    },
+    "response": null,
+    "delivered": false
+   }
+  ],
+  "as_expected": true
+ },
+ {
+  "scenario": "guardian_down_at_start",
+  "rep": 3,
+  "provider_ledger": [],
+  "wire": "",
+  "sessions": 1,
+  "handshakes": 1,
+  "tool_messages": [
+   {
+    "type": "tool",
+    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "status": "error",
+    "tool_calls": []
+   },
+   {
+    "type": "tool",
+    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "status": "error",
+    "tool_calls": []
+   }
+  ],
+  "checkpointed_args": [
+   [
+    {
+     "payment_id": "pay_A",
+     "amount": 40
+    }
+   ],
+   [
+    {
+     "payment_id": "pay_A",
+     "amount": 40
+    }
+   ]
+  ],
+  "audit": [
+   {
+    "note": "Guardian is up again"
+   },
+   {
+    "acs_audit_event": "session_not_started_fail_closed",
+    "cause": "transport_failure",
+    "error": "Remote end closed connection without response",
+    "method": "steps/toolCallRequest",
+    "session_id": "414aec8c-37f1-5fe6-8e66-7a28f871ef79",
+    "timestamp": "2026-12-26T13:24:05.482Z"
+   }
+  ],
+  "envelopes": [
+   {
+    "request": {
+     "jsonrpc": "2.0",
+     "id": "0f52dac0-335c-4a49-a503-388e0342ece3",
+     "method": "handshake/hello",
+     "params": {
+      "acs_version": "0.1.0",
+      "request_id": "6178d14e-bc28-49ed-9b74-e1e2010feb15",
+      "timestamp": "2026-12-26T13:24:00.610Z",
+      "metadata": {
+       "agent_id": "langgraph:refund-agent",
+       "session_id": "414aec8c-37f1-5fe6-8e66-7a28f871ef79",
+       "platform": "langgraph"
+      },
+      "payload": {
+       "acs_versions_supported": [
+        "0.1.0"
+       ],
+       "methods_implemented": [
+        "steps/sessionStart",
+        "steps/toolCallRequest",
+        "steps/toolCallResult"
+       ],
+       "transports_supported": [
+        "http"
+       ],
+       "max_payload_size_bytes": 1048576,
+       "provenance_producer": "none",
+       "wrapped_protocols": [],
+       "profiles_supported": [
+        "acs-core"
+       ],
+       "signature_algorithms_supported": [
+        "HMAC-SHA256"
+       ]
+      },
+      "signature": {
+       "algorithm": "HMAC-SHA256",
+       "value": "oNfzlMXZoTGVgaoFw/OrPC8nQEczZudRDUkTFAPyP7s=",
+       "key_id": "lab"
+      }
+     }
+    },
+    "response": null,
+    "delivered": false
+   }
+  ],
+  "as_expected": true
+ },
+ {
+  "scenario": "guardian_down_at_start",
+  "rep": 4,
+  "provider_ledger": [],
+  "wire": "",
+  "sessions": 1,
+  "handshakes": 1,
+  "tool_messages": [
+   {
+    "type": "tool",
+    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "status": "error",
+    "tool_calls": []
+   },
+   {
+    "type": "tool",
+    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "status": "error",
+    "tool_calls": []
+   }
+  ],
+  "checkpointed_args": [
+   [
+    {
+     "payment_id": "pay_A",
+     "amount": 40
+    }
+   ],
+   [
+    {
+     "payment_id": "pay_A",
+     "amount": 40
+    }
+   ]
+  ],
+  "audit": [
+   {
+    "note": "Guardian is up again"
+   },
+   {
+    "acs_audit_event": "session_not_started_fail_closed",
+    "cause": "transport_failure",
+    "error": "Remote end closed connection without response",
+    "method": "steps/toolCallRequest",
+    "session_id": "9a1b9abf-9f82-5a51-9fe0-84f24917731a",
+    "timestamp": "2026-12-26T13:25:16.433Z"
+   }
+  ],
+  "envelopes": [
+   {
+    "request": {
+     "jsonrpc": "2.0",
+     "id": "de1ca768-7744-401f-a251-81078abdfc65",
+     "method": "handshake/hello",
+     "params": {
+      "acs_version": "0.1.0",
+      "request_id": "8acb0ca6-f039-4843-8a76-89a1da7a83c0",
+      "timestamp": "2026-12-26T13:25:10.838Z",
+      "metadata": {
+       "agent_id": "langgraph:refund-agent",
+       "session_id": "9a1b9abf-9f82-5a51-9fe0-84f24917731a",
+       "platform": "langgraph"
+      },
+      "payload": {
+       "acs_versions_supported": [
+        "0.1.0"
+       ],
+       "methods_implemented": [
+        "steps/sessionStart",
+        "steps/toolCallRequest",
+        "steps/toolCallResult"
+       ],
+       "transports_supported": [
+        "http"
+       ],
+       "max_payload_size_bytes": 1048576,
+       "provenance_producer": "none",
+       "wrapped_protocols": [],
+       "profiles_supported": [
+        "acs-core"
+       ],
+       "signature_algorithms_supported": [
+        "HMAC-SHA256"
+       ]
+      },
+      "signature": {
+       "algorithm": "HMAC-SHA256",
+       "value": "AW1Xf4zxYVy1D3qkZ6o/L7MehGf/+PVJEoQgfcex2dw=",
+       "key_id": "lab"
+      }
+     }
+    },
+    "response": null,
+    "delivered": false
+   }
+  ],
+  "as_expected": true
+ }
+]
