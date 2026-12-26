@@ -44,19 +44,19 @@
     "error": "Remote end closed connection without response",
     "method": "steps/toolCallRequest",
     "session_id": "6adadf31-7822-57b1-8d85-b7e7a7bd660b",
-    "timestamp": "2026-12-26T13:35:40.987Z"
+    "timestamp": "2026-12-26T13:43:12.428Z"
    }
   ],
   "envelopes": [
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "529fb22f-99a7-4fbf-ba4c-563e56bf32b7",
+     "id": "772bcdb9-6226-4ba2-a2b8-d4da566f8f89",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "b344262e-c133-4034-a0cc-d51da91d5c95",
-      "timestamp": "2026-12-26T13:35:39.507Z",
+      "request_id": "ab1c51ca-79d6-490f-8ee9-dbd1530c1867",
+      "timestamp": "2026-12-26T13:43:06.343Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "6adadf31-7822-57b1-8d85-b7e7a7bd660b",
@@ -86,7 +86,7 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "HS9XLdWAJGJJl5JoB5wnujr4jQZCXh8SXZtjqdLB28c=",
+       "value": "HiKcTLvrXqPOzQnCqQVsVFiylq0NupcsHksO150SqUw=",
        "key_id": "lab"
       }
      }
@@ -142,19 +142,19 @@
     "error": "Remote end closed connection without response",
     "method": "steps/toolCallRequest",
     "session_id": "494451d8-26cc-5a1b-894f-02c52c33b9da",
-    "timestamp": "2026-12-26T13:36:19.373Z"
+    "timestamp": "2026-12-26T13:43:58.687Z"
    }
   ],
   "envelopes": [
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "704099c0-cf3d-4859-8451-72c64d8559d8",
+     "id": "a260a898-35d1-4e83-adef-f8d5dba847f6",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "23f09084-1d17-4f4c-8ff5-7a7521b254f1",
-      "timestamp": "2026-12-26T13:36:16.030Z",
+      "request_id": "8e13a9d6-2889-4388-bcc6-dfc608b1b2c2",
+      "timestamp": "2026-12-26T13:43:55.658Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "494451d8-26cc-5a1b-894f-02c52c33b9da",
@@ -184,7 +184,7 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "SFyTfaB4kjXZ/NcUWjSOF0k3FvSCpQ++7Zqp7CxZb5w=",
+       "value": "/q//t5Gcmzliqg89MaBpFhzTB3aUQkF0MiivURiOYdY=",
        "key_id": "lab"
       }
      }
@@ -240,19 +240,19 @@
     "error": "Remote end closed connection without response",
     "method": "steps/toolCallRequest",
     "session_id": "6750ed2b-c3dd-582d-a688-13052c9bea43",
-    "timestamp": "2026-12-26T13:36:59.964Z"
+    "timestamp": "2026-12-26T13:44:36.801Z"
    }
   ],
   "envelopes": [
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "04d07a9f-c388-47e3-bcba-e2b3c22d7a04",
+     "id": "cf797731-41e4-4734-80f6-8f7b81be83a8",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "38d2e2ac-98c3-4c61-b38d-3870611efb97",
-      "timestamp": "2026-12-26T13:36:56.760Z",
+      "request_id": "c32fd313-9cd0-472d-bf6f-f7cbb6cc2d6c",
+      "timestamp": "2026-12-26T13:44:34.344Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "6750ed2b-c3dd-582d-a688-13052c9bea43",
@@ -282,7 +282,7 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "ImUFVtCWebewMbU8qDQV5cq30cWuQNK7ZOsVYsbPhPA=",
+       "value": "7A1pQFkXx8LkIHhnEaLrMTS2LSNbk2wBTiqOuoA9a7I=",
        "key_id": "lab"
       }
      }
@@ -338,19 +338,19 @@
     "error": "Remote end closed connection without response",
     "method": "steps/toolCallRequest",
     "session_id": "414aec8c-37f1-5fe6-8e66-7a28f871ef79",
-    "timestamp": "2026-12-26T13:37:37.397Z"
+    "timestamp": "2026-12-26T13:45:18.581Z"
    }
   ],
   "envelopes": [
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "4395eb82-23a9-4733-a587-171034cae177",
+     "id": "eba24e86-734e-422c-a5e4-a0cc46b561ee",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "3247be7d-54bc-4e01-87ce-b60cf6b4d415",
-      "timestamp": "2026-12-26T13:37:35.021Z",
+      "request_id": "f1ccae23-9c6a-4b07-bb99-946ea6c94123",
+      "timestamp": "2026-12-26T13:45:15.627Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "414aec8c-37f1-5fe6-8e66-7a28f871ef79",
@@ -380,7 +380,7 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "VbvK9oFJzYYicc57LGVj5pDKyuNGuQjkIDlCaFESNuo=",
+       "value": "CPFGX/7Ey7ud6msJ0iGAGrTzjMesehMOuUTDLVmKBRI=",
        "key_id": "lab"
       }
      }
@@ -436,19 +436,19 @@
     "error": "Remote end closed connection without response",
     "method": "steps/toolCallRequest",
     "session_id": "9a1b9abf-9f82-5a51-9fe0-84f24917731a",
-    "timestamp": "2026-12-26T13:38:12.993Z"
+    "timestamp": "2026-12-26T13:45:55.854Z"
    }
   ],
   "envelopes": [
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "83f6228a-04ed-4ef0-a9d6-e36413561a6a",
+     "id": "5e617ed1-149a-403c-87c2-dcc945bb1234",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "c70bb53d-7813-4fbc-bdbc-988483980782",
-      "timestamp": "2026-12-26T13:38:10.878Z",
+      "request_id": "b2592d6b-9726-42a1-a7cb-a82f4f8fb137",
+      "timestamp": "2026-12-26T13:45:52.970Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "9a1b9abf-9f82-5a51-9fe0-84f24917731a",
@@ -478,7 +478,7 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "/l8RepM7zLwNVm+qGO+mT7ZjWY/+IXZgun58NsJqtJs=",
+       "value": "oxJqOYNTisc0FzOhGaDvzBpSMAJ+DD+LiW8YRCuSyT0=",
        "key_id": "lab"
       }
      }

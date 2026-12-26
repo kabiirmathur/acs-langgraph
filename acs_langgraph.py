@@ -18,7 +18,7 @@ METHODS = ["steps/sessionStart", "steps/toolCallRequest", "steps/toolCallResult"
 
 class AcsGate:
     def __init__(self, thread_id, request_ids="random", on_point=lambda name, call: None):
-        """request_ids copies how ACS's shipped adapters number a toolCallRequest (at bcefa01):
+        """request_ids is modelled on how ACS's shipped adapters number a toolCallRequest (at bcefa01):
 
         "random"         a uuid4 per invocation, as nat/adapter.py does
         "derived"        a uuid5 of the host's call id, as claude_code/adapter.py does
@@ -51,8 +51,10 @@ class AcsGate:
         answer = self._send("steps/toolCallRequest", payload, posture, request_id)
         if (self.request_ids == "derived_retry" and isinstance(answer, Resolution)
                 and answer.cause == "replay_detected_response"):
-            request_id = str(uuid.uuid4())  # the result has to name the request that was decided
-            answer = self._send("steps/toolCallRequest", payload, posture, request_id)
+            retry_id = str(uuid.uuid4())
+            retried = self._send("steps/toolCallRequest", payload, posture, retry_id)
+            if not isinstance(retried, Resolution):  # only a decision replaces the refusal, as in govern-step.ts
+                answer, request_id = retried, retry_id  # the result has to name the request that was decided
         if isinstance(answer, Resolution):
             self._audit(answer, "steps/toolCallRequest")
             if not answer.proceed:

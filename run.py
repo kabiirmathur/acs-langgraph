@@ -59,7 +59,7 @@ SCENARIOS = {
     "one_task_second_call": ("crash_second_call with both calls in one LangGraph task (not the prebuilt default)",
                              {"crash": "second_call", "refunds": [A, B], "one_task": True}, [40, 40, 60],
                              ["success", "success"], "Q:allow Q:allow Q:allow Q:allow R:allow R:allow R:allow"),
-    "reply_lost_retry": ("no crash: provider reply lost, LangGraph's default RetryPolicy",
+    "reply_lost_retry": ("no crash: provider reply lost, tool node has a RetryPolicy()",
                          {"lose_reply": True}, [40, 40], ["success"], "Q:allow R:allow Q:allow R:allow"),
     "derived_before_tool": ("crash_before_tool, request_id derived from the call id",
                             {"crash": "allowed", "request_ids": "derived"}, [], ["error"], "Q:allow Q:-32005"),

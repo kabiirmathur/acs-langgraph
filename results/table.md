@@ -14,7 +14,7 @@
 | `crash_after_tool` | agent killed after the tool ran, before the result was sent | pay_A 40, pay_A 40 | Q:allow Q:allow R:allow | 5/5 |
 | `crash_second_call` | two calls in one turn, agent killed in the second after the first was reported | pay_A 40, pay_B 60 | Q:allow Q:allow R:allow Q:allow R:allow | 5/5 |
 | `one_task_second_call` | crash_second_call with both calls in one LangGraph task (not the prebuilt default) | pay_A 40, pay_A 40, pay_B 60 | Q:allow Q:allow R:allow Q:allow Q:allow R:allow R:allow | 5/5 |
-| `reply_lost_retry` | no crash: provider reply lost, LangGraph's default RetryPolicy | pay_A 40, pay_A 40 | Q:allow R:allow Q:allow R:allow | 5/5 |
+| `reply_lost_retry` | no crash: provider reply lost, tool node has a RetryPolicy() | pay_A 40, pay_A 40 | Q:allow R:allow Q:allow R:allow | 5/5 |
 | `derived_before_tool` | crash_before_tool, request_id derived from the call id | none | Q:allow Q:-32005 | 5/5 |
 | `derived_after_tool` | crash_after_tool, request_id derived from the call id | pay_A 40 | Q:allow Q:-32005 | 5/5 |
 | `retry_before_tool` | crash_before_tool, derived request_id, one retry with a random one after -32005 | pay_A 40 | Q:allow Q:-32005 Q:allow R:allow | 5/5 |
@@ -27,7 +27,7 @@
 | `ref_crash_after_tool` | reference Guardian: agent killed after the tool ran, before the result was sent | pay_A 40, pay_A 40 | Q:allow Q:allow R:allow | 5/5 |
 | `ref_crash_second_call` | reference Guardian: two calls in one turn, agent killed in the second after the first was reported | pay_A 40, pay_B 60 | Q:allow Q:allow R:allow Q:allow R:allow | 5/5 |
 | `ref_one_task_second_call` | reference Guardian: crash_second_call with both calls in one LangGraph task (not the prebuilt default) | pay_A 40, pay_A 40, pay_B 60 | Q:allow Q:allow R:allow Q:allow Q:allow R:allow R:allow | 5/5 |
-| `ref_reply_lost_retry` | reference Guardian: no crash: provider reply lost, LangGraph's default RetryPolicy | pay_A 40, pay_A 40 | Q:allow R:allow Q:allow R:allow | 5/5 |
+| `ref_reply_lost_retry` | reference Guardian: no crash: provider reply lost, tool node has a RetryPolicy() | pay_A 40, pay_A 40 | Q:allow R:allow Q:allow R:allow | 5/5 |
 | `ref_derived_before_tool` | reference Guardian: crash_before_tool, request_id derived from the call id | none | Q:allow Q:-32005 | 5/5 |
 | `ref_derived_after_tool` | reference Guardian: crash_after_tool, request_id derived from the call id | pay_A 40 | Q:allow Q:-32005 | 5/5 |
 | `ref_retry_before_tool` | reference Guardian: crash_before_tool, derived request_id, one retry with a random one after -32005 | pay_A 40 | Q:allow Q:-32005 Q:allow R:allow | 5/5 |
