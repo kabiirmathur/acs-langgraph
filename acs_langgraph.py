@@ -57,6 +57,11 @@ class AcsGate:
                 answer, request_id = retried, retry_id  # the result has to name the request that was decided
         if isinstance(answer, Resolution):
             self._audit(answer, "steps/toolCallRequest")
+            if not answer.proceed and answer.cause == "replay_detected_response":
+                # -32005 only says this request_id was seen before. The attempt it belonged to may have run the tool.
+                return ToolMessage("[ACS] Not run now: the Guardian has already seen this request. An earlier attempt may "
+                                   "have run the tool, so the outcome is unknown. Check it before trying again. "
+                                   f"({answer.cause})", name=call["name"], tool_call_id=call["id"], status="error")
             if not answer.proceed:
                 return self._blocked(call, f"{answer.label} ({answer.cause})")
         else:

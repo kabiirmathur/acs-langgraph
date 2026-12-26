@@ -298,6 +298,12 @@ def findings(runs):
         if second in by_name:
             checks.append((f"In {second}, pay_A is allowed again after its success result was accepted",
                            all(repeat_after_success(r) for r in by_name[second])))
+        replayed = [n for n in (f"{prefix}derived_before_tool", f"{prefix}derived_after_tool") if n in by_name]
+        if replayed:
+            said = {m["content"] for n in replayed for r in by_name[n] for m in r["tool_messages"]}
+            checks.append((f"After -32005 in {' and '.join(replayed)}, the agent is told the outcome is unknown, "
+                           "never that the tool did not run",
+                           all("outcome is unknown" in text and "did not run" not in text for text in said)))
     checks.append(("Every run is one ACS session with one handshake, agent restarts included",
                    all(r["sessions"] == r["handshakes"] == 1 for _, r in runs)))
     return checks
