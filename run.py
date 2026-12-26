@@ -3,6 +3,7 @@
 Each run gets its own ACS session, its own agent process and a small recording proxy in front of the Guardian.
 Runs with the same Guardian settings share one Guardian process, except the runs that kill it. The proxy logs every envelope and causes the faults, so neither the Guardian nor the client is altered.
 """
+import base64
 import http.client
 import http.server
 import json
@@ -24,6 +25,7 @@ ONLY = sys.argv[2:]
 SECRET = secrets.token_hex(32)
 A, B = ["pay_A", 40], ["pay_B", 60]
 REQ, RES = "steps/toolCallRequest", "steps/toolCallResult"
+REF = {"reference": True}  # the TypeScript reference Guardian with its stock policy, both unmodified
 OPEN = {"ACS_DEFAULT_DENY": "0"}
 OPEN_G = {"ACS_ON_DECISION_FAILURE": "proceed"}
 
@@ -52,23 +54,34 @@ SCENARIOS = {
     "crash_after_tool": ("agent killed after the tool ran, before the result was sent",
                          {"crash": "ran"}, [40, 40], ["success"], "Q:allow Q:allow R:allow"),
     "crash_second_call": ("two calls in one turn, agent killed in the second after the first was reported",
-                          {"crash": "second_call", "refunds": [A, B]}, [40, 40, 60], ["success", "success"],
-                          "Q:allow Q:allow Q:allow Q:allow R:allow R:allow R:allow"),
+                          {"crash": "second_call", "refunds": [A, B]}, [40, 60], ["success", "success"],
+                          "Q:allow Q:allow R:allow Q:allow R:allow"),
+    "one_task_second_call": ("crash_second_call with both calls in one LangGraph task (not the prebuilt default)",
+                             {"crash": "second_call", "refunds": [A, B], "one_task": True}, [40, 40, 60],
+                             ["success", "success"], "Q:allow Q:allow Q:allow Q:allow R:allow R:allow R:allow"),
     "reply_lost_retry": ("no crash: provider reply lost, LangGraph's default RetryPolicy",
                          {"lose_reply": True}, [40, 40], ["success"], "Q:allow R:allow Q:allow R:allow"),
-    "stable_id_after_tool": ("crash_after_tool, request_id derived from the call id",
-                             {"crash": "ran", "request_ids": "stable"}, [40], ["error"], "Q:allow Q:-32005"),
-    "stable_id_before_tool": ("crash_before_tool, request_id derived from the call id",
-                              {"crash": "allowed", "request_ids": "stable"}, [], ["error"], "Q:allow Q:-32005"),
-    "key_second_call": ("crash_second_call with a call key on the wire", {
-        "crash": "second_call", "refunds": [A, B], "effect_key": True, "guardian_env": {"LAB_EFFECT_KEY": "1"}},
-        [40], ["error", "error"], "Q:allow Q:allow Q:deny Q:deny R:allow"),
-    "key_after_tool": ("crash_after_tool with a call key on the wire", {
-        "crash": "ran", "effect_key": True, "guardian_env": {"LAB_EFFECT_KEY": "1"}}, [40], ["error"], "Q:allow Q:deny"),
-    "key_two_real": ("control: two genuine refunds with equal arguments and a call key", {
-        "refunds": [A, A], "effect_key": True, "guardian_env": {"LAB_EFFECT_KEY": "1"}},
-        [40, 40], ["success", "success"], "Q:allow Q:allow R:allow R:allow"),
+    "derived_before_tool": ("crash_before_tool, request_id derived from the call id",
+                            {"crash": "allowed", "request_ids": "derived"}, [], ["error"], "Q:allow Q:-32005"),
+    "derived_after_tool": ("crash_after_tool, request_id derived from the call id",
+                           {"crash": "ran", "request_ids": "derived"}, [40], ["error"], "Q:allow Q:-32005"),
+    "retry_before_tool": ("crash_before_tool, derived request_id, one retry with a random one after -32005",
+                          {"crash": "allowed", "request_ids": "derived_retry"}, [40], ["success"],
+                          "Q:allow Q:-32005 Q:allow R:allow"),
+    "retry_after_tool": ("crash_after_tool, derived request_id, one retry with a random one after -32005",
+                         {"crash": "ran", "request_ids": "derived_retry"}, [40, 40], ["success"],
+                         "Q:allow Q:-32005 Q:allow R:allow"),
+    "ref_allow": ("reference Guardian: allow", REF, [40], ["success"], "Q:allow R:allow"),
+    "ref_deny": ("reference Guardian: stock policy denies `rm -rf /`", {**REF, "refunds": [["rm -rf /", 0]]},
+                 [], ["error"], "Q:deny"),
+    "ref_timeout": ("reference Guardian: answer held past 5 s; it declares proceed, the agent doesn't opt in",
+                    {**REF, "hold": REQ}, [], ["error"], "Q:late"),
 }
+# The restart scenarios again, on the reference Guardian. The outcome has to be the same.
+for _name in ("crash_checkpointed", "crash_before_tool", "crash_after_tool", "crash_second_call", "one_task_second_call",
+              "reply_lost_retry", "derived_before_tool", "derived_after_tool", "retry_before_tool", "retry_after_tool"):
+    _text, _options, *_expected = SCENARIOS[_name]
+    SCENARIOS[f"ref_{_name}"] = (f"reference Guardian: {_text}", {**_options, **REF}, *_expected)
 
 
 class Guardian:
@@ -89,6 +102,26 @@ class Guardian:
         self.process.stdout.close()
 
 
+class ReferenceGuardian(Guardian):
+    """`bun run guardian` from reference-implementations/agt, as fetched by reference.sh."""
+
+    def start(self):
+        agt = HERE / ".reference/acs/reference-implementations/agt"
+        logs = {"ACS_ENVELOPE_LOG": str(WORK / "ref-envelopes.jsonl"),
+                "ACS_SESSION_CONTEXT_LOG": str(WORK / "ref-sessions.jsonl"),
+                # Same key, other spelling: this Guardian reads ACS_HMAC_SECRET as base64, acs.client uses its raw bytes.
+                "ACS_HMAC_SECRET": base64.b64encode(SECRET.encode()).decode()}
+        self.process = subprocess.Popen([str(HERE / ".reference/bun/node_modules/.bin/bun"), "packages/guardian/src/main.ts"],
+                                        env=self.env | logs | {"ACS_GUARDIAN_PORT": "0"}, cwd=agt,
+                                        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+        for line in self.process.stdout:
+            if line.startswith("Guardian listening at"):
+                self.port = int(line.split(":")[-1].split("/")[0])
+            if line.startswith("Signature verification"):  # the last line it prints
+                return
+        raise RuntimeError("the reference Guardian did not start")
+
+
 shared, shared_lock = {}, threading.Lock()
 
 
@@ -96,9 +129,9 @@ def shared_guardian(options, env):
     """One Guardian per set of settings, started on first use."""
     settings = options.get("guardian_env", {})
     with shared_lock:
-        key = json.dumps(settings)
+        key = "reference" if options.get("reference") else json.dumps(settings)
         if key not in shared:
-            shared[key] = Guardian(env | settings)
+            shared[key] = (ReferenceGuardian if options.get("reference") else Guardian)(env | settings)
         return shared[key]
 
 
@@ -184,7 +217,8 @@ def run_once(name, rep):
     proxy = start_proxy(guardian, options, log)
     env |= options.get("agent_env", {}) | {"ACS_GUARDIAN_URL": f"http://127.0.0.1:{proxy.server_address[1]}/acs"}
     spec = {"thread": f"{name}-{rep}", "dir": str(work), "refunds": options.get("refunds", [A]), "message": "refund",
-            **{k: options[k] for k in ("crash", "lose_reply", "request_ids", "effect_key") if k in options}}
+            "shell": bool(options.get("reference")),
+            **{k: options[k] for k in ("crash", "lose_reply", "request_ids", "one_task") if k in options}}
     try:
         if options.get("outage_first"):
             guardian.kill()
@@ -221,13 +255,16 @@ def run_once(name, rep):
 
 
 def guardian_view(result):
-    """The tool envelopes the Guardian received, without the values that are new in every envelope."""
+    """Every tool envelope the Guardian received, whole, minus what is new in each one and which session it is in."""
     seen = []
     for entry in result["envelopes"]:
-        params = entry["request"]["params"]
-        if entry["request"]["method"] in (REQ, RES):
-            payload = {k: v for k, v in params["payload"].items() if k != "request_id_ref"}
-            seen.append((entry["request"]["method"], json.dumps(payload, sort_keys=True), answer_of(entry)))
+        request = json.loads(json.dumps(entry["request"]))
+        if request["method"] in (REQ, RES):
+            params = request["params"]
+            for new in request, params, params["payload"], params["metadata"]:
+                for key in "id", "request_id", "timestamp", "signature", "request_id_ref", "session_id":
+                    new.pop(key, None)
+            seen.append((json.dumps(request, sort_keys=True), answer_of(entry)))
     return seen
 
 
@@ -236,7 +273,7 @@ def repeat_after_success(result):
     first, reported = None, False
     for entry in result["envelopes"]:
         method, params = entry["request"]["method"], entry["request"]["params"]
-        if method == REQ and params["payload"]["arguments"]["payment_id"]["value"] == "pay_A":
+        if method == REQ and "pay_A" in json.dumps(params["payload"]["arguments"]):
             if reported:
                 return answer_of(entry) == "allow"
             first = params["request_id"]
@@ -250,13 +287,17 @@ def findings(runs):
     for name, result in runs:
         by_name.setdefault(name, []).append(result)
     checks = []
-    if {"crash_before_tool", "crash_after_tool"} <= by_name.keys():
-        views = [guardian_view(r) for n in ("crash_before_tool", "crash_after_tool") for r in by_name[n]]
-        checks.append(("The Guardian receives the same tool envelopes whether the refund ran once (crash_before_tool) "
-                       "or twice (crash_after_tool), ids and timestamps aside", all(v == views[0] for v in views)))
-    if "crash_second_call" in by_name:
-        checks.append(("In crash_second_call, pay_A is allowed again after its success result was accepted",
-                       all(repeat_after_success(r) for r in by_name["crash_second_call"])))
+    for prefix, guardian in ("", "example"), ("ref_", "reference"):
+        for rule in "crash", "derived", "retry":
+            before, after = f"{prefix}{rule}_before_tool", f"{prefix}{rule}_after_tool"
+            if {before, after} <= by_name.keys():
+                views = [guardian_view(r) for n in (before, after) for r in by_name[n]]
+                checks.append((f"The {guardian} Guardian receives the same tool envelopes in {before} and {after}, "
+                               "ids and timestamps aside", all(v == views[0] for v in views)))
+        second = prefix + "one_task_second_call"
+        if second in by_name:
+            checks.append((f"In {second}, pay_A is allowed again after its success result was accepted",
+                           all(repeat_after_success(r) for r in by_name[second])))
     checks.append(("Every run is one ACS session with one handshake, agent restarts included",
                    all(r["sessions"] == r["handshakes"] == 1 for _, r in runs)))
     return checks

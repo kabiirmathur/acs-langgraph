@@ -12,10 +12,23 @@
 | `crash_checkpointed` | agent killed after the tool step was checkpointed | pay_A 40 | Q:allow R:allow | 5/5 |
 | `crash_before_tool` | agent killed after allow, before the tool ran | pay_A 40 | Q:allow Q:allow R:allow | 5/5 |
 | `crash_after_tool` | agent killed after the tool ran, before the result was sent | pay_A 40, pay_A 40 | Q:allow Q:allow R:allow | 5/5 |
-| `crash_second_call` | two calls in one turn, agent killed in the second after the first was reported | pay_A 40, pay_A 40, pay_B 60 | Q:allow Q:allow R:allow Q:allow Q:allow R:allow R:allow | 5/5 |
+| `crash_second_call` | two calls in one turn, agent killed in the second after the first was reported | pay_A 40, pay_B 60 | Q:allow Q:allow R:allow Q:allow R:allow | 5/5 |
+| `one_task_second_call` | crash_second_call with both calls in one LangGraph task (not the prebuilt default) | pay_A 40, pay_A 40, pay_B 60 | Q:allow Q:allow R:allow Q:allow Q:allow R:allow R:allow | 5/5 |
 | `reply_lost_retry` | no crash: provider reply lost, LangGraph's default RetryPolicy | pay_A 40, pay_A 40 | Q:allow R:allow Q:allow R:allow | 5/5 |
-| `stable_id_after_tool` | crash_after_tool, request_id derived from the call id | pay_A 40 | Q:allow Q:-32005 | 5/5 |
-| `stable_id_before_tool` | crash_before_tool, request_id derived from the call id | none | Q:allow Q:-32005 | 5/5 |
-| `key_second_call` | crash_second_call with a call key on the wire | pay_A 40 | Q:allow Q:allow R:allow Q:deny Q:deny | 5/5 |
-| `key_after_tool` | crash_after_tool with a call key on the wire | pay_A 40 | Q:allow Q:deny | 5/5 |
-| `key_two_real` | control: two genuine refunds with equal arguments and a call key | pay_A 40, pay_A 40 | Q:allow Q:allow R:allow R:allow or Q:allow R:allow Q:allow R:allow | 5/5 |
+| `derived_before_tool` | crash_before_tool, request_id derived from the call id | none | Q:allow Q:-32005 | 5/5 |
+| `derived_after_tool` | crash_after_tool, request_id derived from the call id | pay_A 40 | Q:allow Q:-32005 | 5/5 |
+| `retry_before_tool` | crash_before_tool, derived request_id, one retry with a random one after -32005 | pay_A 40 | Q:allow Q:-32005 Q:allow R:allow | 5/5 |
+| `retry_after_tool` | crash_after_tool, derived request_id, one retry with a random one after -32005 | pay_A 40, pay_A 40 | Q:allow Q:-32005 Q:allow R:allow | 5/5 |
+| `ref_allow` | reference Guardian: allow | pay_A 40 | Q:allow R:allow | 5/5 |
+| `ref_deny` | reference Guardian: stock policy denies `rm -rf /` | none | Q:deny | 5/5 |
+| `ref_timeout` | reference Guardian: answer held past 5 s; it declares proceed, the agent doesn't opt in | none | Q:late | 5/5 |
+| `ref_crash_checkpointed` | reference Guardian: agent killed after the tool step was checkpointed | pay_A 40 | Q:allow R:allow | 5/5 |
+| `ref_crash_before_tool` | reference Guardian: agent killed after allow, before the tool ran | pay_A 40 | Q:allow Q:allow R:allow | 5/5 |
+| `ref_crash_after_tool` | reference Guardian: agent killed after the tool ran, before the result was sent | pay_A 40, pay_A 40 | Q:allow Q:allow R:allow | 5/5 |
+| `ref_crash_second_call` | reference Guardian: two calls in one turn, agent killed in the second after the first was reported | pay_A 40, pay_B 60 | Q:allow Q:allow R:allow Q:allow R:allow | 5/5 |
+| `ref_one_task_second_call` | reference Guardian: crash_second_call with both calls in one LangGraph task (not the prebuilt default) | pay_A 40, pay_A 40, pay_B 60 | Q:allow Q:allow R:allow Q:allow Q:allow R:allow R:allow | 5/5 |
+| `ref_reply_lost_retry` | reference Guardian: no crash: provider reply lost, LangGraph's default RetryPolicy | pay_A 40, pay_A 40 | Q:allow R:allow Q:allow R:allow | 5/5 |
+| `ref_derived_before_tool` | reference Guardian: crash_before_tool, request_id derived from the call id | none | Q:allow Q:-32005 | 5/5 |
+| `ref_derived_after_tool` | reference Guardian: crash_after_tool, request_id derived from the call id | pay_A 40 | Q:allow Q:-32005 | 5/5 |
+| `ref_retry_before_tool` | reference Guardian: crash_before_tool, derived request_id, one retry with a random one after -32005 | pay_A 40 | Q:allow Q:-32005 Q:allow R:allow | 5/5 |
+| `ref_retry_after_tool` | reference Guardian: crash_after_tool, derived request_id, one retry with a random one after -32005 | pay_A 40, pay_A 40 | Q:allow Q:-32005 Q:allow R:allow | 5/5 |

@@ -27,12 +27,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "48160251-1e0c-4e08-a50f-5cecce35b447",
+     "id": "bc6ad2c3-07c6-44a0-a586-9c245928966b",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "52b6bfe6-ae0a-406a-a9e1-bc3faaf52fed",
-      "timestamp": "2026-12-26T13:21:52.143Z",
+      "request_id": "b2cd3b77-c6ac-42cb-83b5-9a6b126977b0",
+      "timestamp": "2026-12-26T13:35:31.656Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "ba739744-537c-54dc-8530-aa20bffe8d0f",
@@ -62,14 +62,14 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "YRNQWABvfM07kpF2T8o2cCeC1v8cjszzTO6E8MZbBqk=",
+       "value": "AKGg05qvNp0Zanc+lAjbetBYrrBfaURhr+s1TjXimkE=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "48160251-1e0c-4e08-a50f-5cecce35b447",
+     "id": "bc6ad2c3-07c6-44a0-a586-9c245928966b",
      "result": {
       "negotiated_version": "0.1.0",
       "methods_evaluated": [
@@ -92,7 +92,7 @@
       ],
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "vHAL0nguqYex4l01AOnADobt42i648bvwr7PYeaZ+Vk=",
+       "value": "6hNCrLFkzLKRXgVnOPWY2P3aN6h1oz1hOagp1G8i16s=",
        "key_id": "lab"
       }
      }
@@ -102,12 +102,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "e21eb9c2-74ec-49de-8be9-c12e59ffc6bd",
+     "id": "26858db9-2de0-44a1-83ba-f340603dd9b6",
      "method": "steps/sessionStart",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "51269964-d9db-4df5-8deb-47ff25bed6e0",
-      "timestamp": "2026-12-26T13:21:52.157Z",
+      "request_id": "f391be04-d8b2-4a93-a02f-e1ff1fce7c23",
+      "timestamp": "2026-12-26T13:35:31.668Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "ba739744-537c-54dc-8530-aa20bffe8d0f",
@@ -116,23 +116,23 @@
       "payload": {},
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "9wmFUG9K+2Fbw+7sNE309aDh6qfosLOwP4BmLwsDjSo=",
+       "value": "cgGP7Kzcp82QrXiTfqpbQNlWlgrT59VpsnPiHP2/FLs=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "e21eb9c2-74ec-49de-8be9-c12e59ffc6bd",
+     "id": "26858db9-2de0-44a1-83ba-f340603dd9b6",
      "result": {
       "type": "final",
       "acs_version": "0.1.0",
-      "request_id": "51269964-d9db-4df5-8deb-47ff25bed6e0",
-      "chain_hash": "03aab0240c6bfabd1d34d85e515b43d3318415ec4308b48e0815d96bcbaa530b",
+      "request_id": "f391be04-d8b2-4a93-a02f-e1ff1fce7c23",
+      "chain_hash": "bd05750bfc7c450499f2a0eb4c3d4fffbae565d783586a4c2d2fe15783ee2e41",
       "decision": "allow",
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "PXQh7Rp7ryw9bUmmE57fKo95JNHhXV6XZ8RG2xadoE4=",
+       "value": "caFCmz86AZGXqY8U00/CWMRm2HaaukOGVemNNh9AS/Q=",
        "key_id": "lab"
       }
      }
@@ -142,12 +142,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "268995e4-0229-465e-8787-ed95d4588dd4",
+     "id": "d01c60d8-92f0-4380-8099-485d86e605c0",
      "method": "steps/toolCallRequest",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "7de958e3-eb32-4be6-8e66-c6ffbc52eafb",
-      "timestamp": "2026-12-26T13:21:54.562Z",
+      "request_id": "83ab6c02-8012-4337-8b47-68384c6e232f",
+      "timestamp": "2026-12-26T13:35:32.773Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "ba739744-537c-54dc-8530-aa20bffe8d0f",
@@ -168,19 +168,19 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "EGS8+MBahOgnordSev4mmux8N7K7FJ5D3X80+MfNgmc=",
+       "value": "11WHdQqu2h9NCiySGHCathcPzVULXyjgDGYvTNN3qf0=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "268995e4-0229-465e-8787-ed95d4588dd4",
+     "id": "d01c60d8-92f0-4380-8099-485d86e605c0",
      "result": {
       "type": "final",
       "acs_version": "0.1.0",
-      "request_id": "7de958e3-eb32-4be6-8e66-c6ffbc52eafb",
-      "chain_hash": "481cbd61c1ede6a03f4087d8ac96304ee581f9d595ba2e68b647225ddaa2dd45",
+      "request_id": "83ab6c02-8012-4337-8b47-68384c6e232f",
+      "chain_hash": "355dda48a615f7a7e93833bf8e7c621cba32b3df108b33332bd44a4cff5baaca",
       "decision": "deny",
       "reasoning": "refund over 1000",
       "reason_codes": [
@@ -188,7 +188,7 @@
       ],
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "EISr0LHQpSX6WY7mIoYZv9GfmQhBdc8kJfuyclf64gw=",
+       "value": "T3Qcq27q72iZr++EHa0AQINbBRXF+DWAruhUW5kqSWM=",
        "key_id": "lab"
       }
      }
@@ -226,12 +226,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "65bc3d9a-9bf1-4c5f-ac12-a5996540076e",
+     "id": "3f6a1b7d-81ee-4171-9ad8-e7d9339a304c",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "3f284500-263f-42b1-813b-4ebe7efa559c",
-      "timestamp": "2026-12-26T13:22:31.100Z",
+      "request_id": "52c8b564-5b47-422c-a0b5-8ce1e418d4e8",
+      "timestamp": "2026-12-26T13:36:04.914Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "ed7b169b-b777-5cc0-a523-5718d43649fd",
@@ -261,14 +261,14 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "jLQuUG4iTtR5xJrTYKIf+TGLiVsw4cKeXppF4WyJ4ug=",
+       "value": "OI+8MrDO6qk91QvdlXRsLV+EHJKBjgTGtqJCzSsPVhw=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "65bc3d9a-9bf1-4c5f-ac12-a5996540076e",
+     "id": "3f6a1b7d-81ee-4171-9ad8-e7d9339a304c",
      "result": {
       "negotiated_version": "0.1.0",
       "methods_evaluated": [
@@ -291,7 +291,7 @@
       ],
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "y/A6blhbWpuMl5x/di3pB59xRLuoLUXpnF31pGVTQRw=",
+       "value": "jYzVxpMDfrpZvomcZ0T5r9pQ7fnremD/yTHtApnmA68=",
        "key_id": "lab"
       }
      }
@@ -301,12 +301,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "ea5c3ada-3ce1-4f17-9c22-c705c7827ed0",
+     "id": "152b3d42-eb45-4346-9dc0-75a926daa37b",
      "method": "steps/sessionStart",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "9b62ad09-cc12-4a43-ad8f-a82ea916f8ac",
-      "timestamp": "2026-12-26T13:22:31.117Z",
+      "request_id": "d946d6d7-21e0-4502-9fe0-7be1c7b6f30d",
+      "timestamp": "2026-12-26T13:36:04.930Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "ed7b169b-b777-5cc0-a523-5718d43649fd",
@@ -315,23 +315,23 @@
       "payload": {},
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "p3zQ0d+DTDcY1qPidCU0wcoQiMTmz63vPVFGuP+OxtA=",
+       "value": "x7YxguxCSKr7CoIico00fm88FCJl11fVY8QzS+APp3I=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "ea5c3ada-3ce1-4f17-9c22-c705c7827ed0",
+     "id": "152b3d42-eb45-4346-9dc0-75a926daa37b",
      "result": {
       "type": "final",
       "acs_version": "0.1.0",
-      "request_id": "9b62ad09-cc12-4a43-ad8f-a82ea916f8ac",
-      "chain_hash": "e90bcceaf4835f0ebc0358b6ca11cc14b9285efdfb0a15caf9e3b3b2f849da12",
+      "request_id": "d946d6d7-21e0-4502-9fe0-7be1c7b6f30d",
+      "chain_hash": "fede157efa6e6c290f1d220d76f5ec301d2ed0359156abbe4ac3d10237dfa071",
       "decision": "allow",
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "gf85C3geMj3XH3jGhr1pam/+eJ0kUiYub1IR4GAaE3k=",
+       "value": "E924Gx8X+9IdoFrOID+qnzT4sua214imA4HAKm0Sxs4=",
        "key_id": "lab"
       }
      }
@@ -341,12 +341,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "d882cca1-e4ea-46da-88b2-e4516f8872a1",
+     "id": "c607de91-3b84-4289-8e24-938a7cb3bdf6",
      "method": "steps/toolCallRequest",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "a59feda2-fdf8-4b2c-90c8-039f304d560f",
-      "timestamp": "2026-12-26T13:22:33.420Z",
+      "request_id": "cfee021e-c584-4827-b9ad-8cc8744c4606",
+      "timestamp": "2026-12-26T13:36:06.102Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "ed7b169b-b777-5cc0-a523-5718d43649fd",
@@ -367,19 +367,19 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "ybM+Ud1xEV7MKhKbLqBg2k83aSZsZhabrSG/YySr87k=",
+       "value": "GyqryldToADuNnHAd4OU1FTzawgkNbJ/1S5oHX5fpvs=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "d882cca1-e4ea-46da-88b2-e4516f8872a1",
+     "id": "c607de91-3b84-4289-8e24-938a7cb3bdf6",
      "result": {
       "type": "final",
       "acs_version": "0.1.0",
-      "request_id": "a59feda2-fdf8-4b2c-90c8-039f304d560f",
-      "chain_hash": "f3ffab68780102f5faf6532a122a93ef91f3b30b4a8c8c71787c1381488de1f1",
+      "request_id": "cfee021e-c584-4827-b9ad-8cc8744c4606",
+      "chain_hash": "58d58e82af0f0b699edf36c4b031da0c854ac9301fbdc309ac0a737c74a58b47",
       "decision": "deny",
       "reasoning": "refund over 1000",
       "reason_codes": [
@@ -387,7 +387,7 @@
       ],
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "UIW0VYUbhZ7YcFtbn/fjxrErxePPtTQhttN9CYI/PBA=",
+       "value": "4ZL61J3lhVLnd1nXsaWDzXLZzoXDyZDB1+TAT0RSlLk=",
        "key_id": "lab"
       }
      }
@@ -425,12 +425,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "d0e3442b-424a-4ed4-8ed2-7c69e1baccf3",
+     "id": "333df684-392d-49bc-a9b2-380bb01c5d6a",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "94a788eb-d7f4-4750-8dd0-df9fe5585351",
-      "timestamp": "2026-12-26T13:23:04.402Z",
+      "request_id": "d1c5a309-63c8-4c5e-9310-82af40d60bf9",
+      "timestamp": "2026-12-26T13:36:42.689Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "f4bb4cd9-d3de-5221-bd6e-76864c4e7d12",
@@ -460,14 +460,14 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "2RpB1VwPzW9XQN06jE+e/B9RKU5tHrxm7qf7D7FNivs=",
+       "value": "pnwZa9ckrUgc33rH60y9em/6nfPZuy83KNJy8viaYug=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "d0e3442b-424a-4ed4-8ed2-7c69e1baccf3",
+     "id": "333df684-392d-49bc-a9b2-380bb01c5d6a",
      "result": {
       "negotiated_version": "0.1.0",
       "methods_evaluated": [
@@ -490,7 +490,7 @@
       ],
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "pVfbEsry4Fmi8oDvvgkA1dLdStPuuRdHlWt38G3qyBA=",
+       "value": "PpkcOo4dlcHWq01vSL3dAIUUT0UDNke0UjurDKJjOzw=",
        "key_id": "lab"
       }
      }
@@ -500,12 +500,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "899bdf6c-7a54-4d83-a1c8-70c68eb76f70",
+     "id": "b3142d98-d6d8-4df4-b279-f4fe08d35b09",
      "method": "steps/sessionStart",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "f8813d48-d770-449f-a511-1077ed0779cc",
-      "timestamp": "2026-12-26T13:23:04.423Z",
+      "request_id": "e6e4d335-7011-49ec-b310-98bd05f6ba2f",
+      "timestamp": "2026-12-26T13:36:42.704Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "f4bb4cd9-d3de-5221-bd6e-76864c4e7d12",
@@ -514,23 +514,23 @@
       "payload": {},
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "gyPLO5h1uatwb5enwIeSo7ylxccNmLCloFVB0Z2G5WI=",
+       "value": "93gmD+mDXF54/9NyTW2uBG8dcaG1g3R9VpqUVcMkrYo=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "899bdf6c-7a54-4d83-a1c8-70c68eb76f70",
+     "id": "b3142d98-d6d8-4df4-b279-f4fe08d35b09",
      "result": {
       "type": "final",
       "acs_version": "0.1.0",
-      "request_id": "f8813d48-d770-449f-a511-1077ed0779cc",
-      "chain_hash": "fbe29c61be2ece5e9b0d371b556e61177c7f6a001682f1cb23f815a4649c1098",
+      "request_id": "e6e4d335-7011-49ec-b310-98bd05f6ba2f",
+      "chain_hash": "4e7326fbc07f8563f01369d44d8d0d21ab334183a67bb02269ff5a78eb203fbb",
       "decision": "allow",
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "3znAZo5utuOvn+1SgUGAZt/SmnWmD8CcxuUTexZ4LXM=",
+       "value": "tYEHHNAa69mfr2Ag4epc20yjTrBWCsvley7gBgkBBig=",
        "key_id": "lab"
       }
      }
@@ -540,12 +540,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "f174774d-f23f-437a-92ab-8eca58dd6bab",
+     "id": "702fc733-17dd-4a4c-b4e9-bddf1d4e68f5",
      "method": "steps/toolCallRequest",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "92d5c286-9f02-4f1c-9b25-d22be3e2df05",
-      "timestamp": "2026-12-26T13:23:07.758Z",
+      "request_id": "6c91af9d-d9ce-435d-b4f1-aa268f340111",
+      "timestamp": "2026-12-26T13:36:44.466Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "f4bb4cd9-d3de-5221-bd6e-76864c4e7d12",
@@ -566,19 +566,19 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "Po7ke28es1m/g+RUKN6CMeCz6JWAkXYz4rA2sc3S3oA=",
+       "value": "O5tVuUcu3KmtPjZARrgaDkz+bb5Ni8inWziubRYAwkI=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "f174774d-f23f-437a-92ab-8eca58dd6bab",
+     "id": "702fc733-17dd-4a4c-b4e9-bddf1d4e68f5",
      "result": {
       "type": "final",
       "acs_version": "0.1.0",
-      "request_id": "92d5c286-9f02-4f1c-9b25-d22be3e2df05",
-      "chain_hash": "ffa06d1d240aa4a7ddc2dc21bc1303b24c1ef4f803e34d38d42c1b12aea6cf03",
+      "request_id": "6c91af9d-d9ce-435d-b4f1-aa268f340111",
+      "chain_hash": "040c4776cb3c27f24aaa555e089baf6176bfb99627facdc6ac2a3c89902b6018",
       "decision": "deny",
       "reasoning": "refund over 1000",
       "reason_codes": [
@@ -586,7 +586,7 @@
       ],
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "hJMknclfDLJihsbu+FQ4IwtfWdUQRPJo0b6cArIjyPI=",
+       "value": "Ss3HTqqu0ekTFlLDTj+AZeT++njZ11P9anHZXFKF9vE=",
        "key_id": "lab"
       }
      }
@@ -624,12 +624,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "9d7909d6-4ce3-4bb2-bf96-a79e81962f2f",
+     "id": "cf474eda-8112-42fa-9ea7-1763509e6887",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "7abda66c-8519-4c6f-ae09-2c763e05af5c",
-      "timestamp": "2026-12-26T13:23:45.834Z",
+      "request_id": "1e3e8d94-c163-4146-ac69-eeb6b26de71b",
+      "timestamp": "2026-12-26T13:37:22.611Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "cd19acf4-18fe-54e6-9096-db330c75fa14",
@@ -659,14 +659,14 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "oumaNkb3HBu2OvZMeUsVn0klYqafSRqRhcpmgsWCM8A=",
+       "value": "qmrm7wH/cREGLTS/aMVMFcSXcOWevUG62rNq02OKe3I=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "9d7909d6-4ce3-4bb2-bf96-a79e81962f2f",
+     "id": "cf474eda-8112-42fa-9ea7-1763509e6887",
      "result": {
       "negotiated_version": "0.1.0",
       "methods_evaluated": [
@@ -689,7 +689,7 @@
       ],
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "v3aL7wWt1sahHweR17x26lI0rTty44GOe8QomwBeMog=",
+       "value": "r6393Xs2ZgmoInhLJOSJVHdQxeMYOl//YThnH06a9eg=",
        "key_id": "lab"
       }
      }
@@ -699,12 +699,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "039f98a6-b15b-4879-b7d3-254490411852",
+     "id": "cb2cbd38-f750-44e1-b5e6-d9e0b2e058fa",
      "method": "steps/sessionStart",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "0d4869d5-12ee-4ece-ad87-71b397d67139",
-      "timestamp": "2026-12-26T13:23:45.855Z",
+      "request_id": "073caaf5-1d3b-41ef-8386-60962ceebd61",
+      "timestamp": "2026-12-26T13:37:22.628Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "cd19acf4-18fe-54e6-9096-db330c75fa14",
@@ -713,23 +713,23 @@
       "payload": {},
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "ohceAPbAFX449OR3FtsF0GKNAlStqSiEOYUWTS1CbkA=",
+       "value": "P4b+tA9iPITJsmVp7ClZ+WSUJKuW6xb+xjHQ+XfBt+k=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "039f98a6-b15b-4879-b7d3-254490411852",
+     "id": "cb2cbd38-f750-44e1-b5e6-d9e0b2e058fa",
      "result": {
       "type": "final",
       "acs_version": "0.1.0",
-      "request_id": "0d4869d5-12ee-4ece-ad87-71b397d67139",
-      "chain_hash": "5f0172cd8fe7e02a511c0654ee71f3c49752dcc1377565266fe18c4472d57f57",
+      "request_id": "073caaf5-1d3b-41ef-8386-60962ceebd61",
+      "chain_hash": "eb995d6dd6710703976832bbc548409f29837e390cb90e4e31077fd17880b074",
       "decision": "allow",
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "/flFcKj84ilkNuxOJGYlzkKVUqMp0HBty1e6kV0JS5E=",
+       "value": "v1hLecd4E/dkDx1CRcJP2D/7eJcrnSaE5laGX3qBv7U=",
        "key_id": "lab"
       }
      }
@@ -739,12 +739,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "8cb9ba2a-38a5-4595-8f58-41afa0881d80",
+     "id": "419a3c41-62f7-45bf-9bcc-af955c5c9ac0",
      "method": "steps/toolCallRequest",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "410ee43d-60c0-4ef6-89d2-8b98ed3119e2",
-      "timestamp": "2026-12-26T13:23:48.463Z",
+      "request_id": "967e2aa2-746f-4f2c-8db8-b61fb07e27cf",
+      "timestamp": "2026-12-26T13:37:24.454Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "cd19acf4-18fe-54e6-9096-db330c75fa14",
@@ -765,19 +765,19 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "kLn6X6L08+rKHIZ7AYrbLOuHl4eDLrmZEniASxjcDxg=",
+       "value": "qFUCmSV8wgTyDw+grvNdDnyMsNvW0KxQjK7eCFfrKT0=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "8cb9ba2a-38a5-4595-8f58-41afa0881d80",
+     "id": "419a3c41-62f7-45bf-9bcc-af955c5c9ac0",
      "result": {
       "type": "final",
       "acs_version": "0.1.0",
-      "request_id": "410ee43d-60c0-4ef6-89d2-8b98ed3119e2",
-      "chain_hash": "6e1ad0eacc790b21e8e3b12e3af5f4aad3d83f44bf07771e36b3d923b1662744",
+      "request_id": "967e2aa2-746f-4f2c-8db8-b61fb07e27cf",
+      "chain_hash": "fbadeb9c7ac1cdec8c971e3a468607d9a2a147014b153bc7b44de97857f25f83",
       "decision": "deny",
       "reasoning": "refund over 1000",
       "reason_codes": [
@@ -785,7 +785,7 @@
       ],
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "Lywl0CfmaiVOp7pIn/+ZZKdyW2alMCjTrM8vEr3fjL8=",
+       "value": "YsC26xTqK6515XMGm3GOf7NWyFXOAjeWv+yYKVB7U2c=",
        "key_id": "lab"
       }
      }
@@ -823,12 +823,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "38ccfd98-3d87-4400-97e3-adcd05bb6858",
+     "id": "437538b2-053f-4207-a754-dfaa08b0e152",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "13de67c7-07b9-4010-9f19-9852dadac149",
-      "timestamp": "2026-12-26T13:24:29.935Z",
+      "request_id": "dd6baa54-946d-4ff4-a30e-5da515e100c0",
+      "timestamp": "2026-12-26T13:38:00.378Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "d56f2265-655f-52f8-8e96-ab424f3b36bd",
@@ -858,14 +858,14 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "K9StmkcxJRewLeqsbRZxJAyHf381wh2vtgqDnfTKJtU=",
+       "value": "Qeg6W+Bvs61wDTFe8SWXNqVP7uc/aUsNJcCFvwrWK2s=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "38ccfd98-3d87-4400-97e3-adcd05bb6858",
+     "id": "437538b2-053f-4207-a754-dfaa08b0e152",
      "result": {
       "negotiated_version": "0.1.0",
       "methods_evaluated": [
@@ -888,7 +888,7 @@
       ],
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "lnJ3qb51O5x4faD9e3LAr9kseLhCxxyj/10cISUuri8=",
+       "value": "cFPtNt8Drh1XBnChJ9RLKqKvyDHG5pR2EaV87102w5c=",
        "key_id": "lab"
       }
      }
@@ -898,12 +898,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "acab9b5c-642c-4465-8445-1e5e31daaad3",
+     "id": "e12c60cd-daa5-44de-a11b-c8fc3cd7de0d",
      "method": "steps/sessionStart",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "eba71bcf-7a73-400b-ab4d-90682e76d465",
-      "timestamp": "2026-12-26T13:24:29.958Z",
+      "request_id": "dd505555-df7e-485c-9461-abc754255ac5",
+      "timestamp": "2026-12-26T13:38:00.389Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "d56f2265-655f-52f8-8e96-ab424f3b36bd",
@@ -912,23 +912,23 @@
       "payload": {},
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "nbY9z5Vju0hQE4yXHmvWTm4oFtFtPCmRWSzDJVYSwlQ=",
+       "value": "t8tp7ljaEN9qEwVzWarmJesvnEsnFE4xGYqVRhZBrGI=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "acab9b5c-642c-4465-8445-1e5e31daaad3",
+     "id": "e12c60cd-daa5-44de-a11b-c8fc3cd7de0d",
      "result": {
       "type": "final",
       "acs_version": "0.1.0",
-      "request_id": "eba71bcf-7a73-400b-ab4d-90682e76d465",
-      "chain_hash": "d876debabdf175e92fcab9a348e69d0a07e4e387aee4184f282c2d5375ea0aae",
+      "request_id": "dd505555-df7e-485c-9461-abc754255ac5",
+      "chain_hash": "00f30a9ea393f77e0e3a6e116bd2a3393a92c95cd9f078a65d86c198189ec0d5",
       "decision": "allow",
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "ZAD9Dnb8ajhwSQAcyjmKNFKCYPVxowF47m8z6tk/waU=",
+       "value": "9qfvjsNGlrMreVHe4LYyqNbYel6tfJPHzPSvIFNPC04=",
        "key_id": "lab"
       }
      }
@@ -938,12 +938,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "f41b073d-ebec-4ce4-b8c3-4f1a3cd47d83",
+     "id": "b73913fd-d5e8-4d97-8a72-9b7a9c15c6e9",
      "method": "steps/toolCallRequest",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "e37b7696-fda3-412e-b40d-643479167b05",
-      "timestamp": "2026-12-26T13:24:40.408Z",
+      "request_id": "c2ec3c63-2573-4408-a67b-4800e6a6fcf9",
+      "timestamp": "2026-12-26T13:38:01.739Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "d56f2265-655f-52f8-8e96-ab424f3b36bd",
@@ -964,19 +964,19 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "x4jVAnw4CC7cyKON2mYaIix58K0XU4boDVIoUstLPRA=",
+       "value": "aROnKm3VTifkGA7rZez8KnjCUeGNwbXgCweM5t+o0Sg=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "f41b073d-ebec-4ce4-b8c3-4f1a3cd47d83",
+     "id": "b73913fd-d5e8-4d97-8a72-9b7a9c15c6e9",
      "result": {
       "type": "final",
       "acs_version": "0.1.0",
-      "request_id": "e37b7696-fda3-412e-b40d-643479167b05",
-      "chain_hash": "3eacaad4ee70ee66b1199c3513341b47d57f76dbad3d24988bd327176bdc64f2",
+      "request_id": "c2ec3c63-2573-4408-a67b-4800e6a6fcf9",
+      "chain_hash": "67e7153f79d826c39c034e25410cf8fa43412d64d88428146ddc48e4afde1e7d",
       "decision": "deny",
       "reasoning": "refund over 1000",
       "reason_codes": [
@@ -984,7 +984,7 @@
       ],
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "Ba6ZwnyNp1dpj218dHhPhnwJuued5WXfHDT5ptyRH/k=",
+       "value": "UFd1mdl/5nfJkkboSdHjTVqUhIgdeEYQCJDRU3aqZYk=",
        "key_id": "lab"
       }
      }

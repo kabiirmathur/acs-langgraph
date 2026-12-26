@@ -17,14 +17,20 @@ METHODS = ["steps/sessionStart", "steps/toolCallRequest", "steps/toolCallResult"
 
 
 class AcsGate:
-    def __init__(self, thread_id, request_ids="fresh", send_effect_key=False, on_point=lambda name, call: None):
+    def __init__(self, thread_id, request_ids="random", on_point=lambda name, call: None):
+        """request_ids copies how ACS's shipped adapters number a toolCallRequest (at bcefa01):
+
+        "random"         a uuid4 per invocation, as nat/adapter.py does
+        "derived"        a uuid5 of the host's call id, as claude_code/adapter.py does
+        "derived_retry"  the same, and one retry with a random id after REPLAY_DETECTED, as the TypeScript
+                         shim's govern-step.ts does (Specification 17.1's recovery)
+        """
         self.config = Config.from_env(os.environ)
         # ACS wants a UUID. Deriving it from the thread id keeps one ACS session across agent restarts.
         self.session_id = str(uuid.uuid5(NAMESPACE, thread_id))
         self.metadata = {"agent_id": "langgraph:refund-agent", "session_id": self.session_id,
                          "platform": "langgraph"}
         self.request_ids = request_ids
-        self.send_effect_key = send_effect_key
         self.on_point = on_point  # lets the experiment kill the process at an exact point
 
     def wrap_tool_call(self, request, execute):
@@ -40,11 +46,13 @@ class AcsGate:
         posture = self.config.posture.negotiated(session.server_hello)
 
         payload = {"tool": {"name": call["name"]}, "arguments": {k: {"value": v} for k, v in call["args"].items()}}
-        if self.send_effect_key:
-            payload["x_effect_key"] = call["id"]  # not an ACS field: LangGraph keeps this id in its checkpoint
-        request_id = (str(uuid.uuid5(NAMESPACE, f"{self.session_id}/{call['id']}"))
-                      if self.request_ids == "stable" else str(uuid.uuid4()))
+        request_id = (str(uuid.uuid4()) if self.request_ids == "random"
+                      else str(uuid.uuid5(NAMESPACE, f"{self.session_id}/{call['id']}")))
         answer = self._send("steps/toolCallRequest", payload, posture, request_id)
+        if (self.request_ids == "derived_retry" and isinstance(answer, Resolution)
+                and answer.cause == "replay_detected_response"):
+            request_id = str(uuid.uuid4())  # the result has to name the request that was decided
+            answer = self._send("steps/toolCallRequest", payload, posture, request_id)
         if isinstance(answer, Resolution):
             self._audit(answer, "steps/toolCallRequest")
             if not answer.proceed:
