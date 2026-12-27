@@ -9,13 +9,13 @@
   "tool_messages": [
    {
     "type": "tool",
-    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "content": "[ACS] Blocked, this attempt did not run the tool: session not started (transport_failure). If the call was tried before, that attempt may have run it, so check before trying again.",
     "status": "error",
     "tool_calls": []
    },
    {
     "type": "tool",
-    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "content": "[ACS] Blocked, this attempt did not run the tool: session not started (transport_failure). If the call was tried before, that attempt may have run it, so check before trying again.",
     "status": "error",
     "tool_calls": []
    }
@@ -44,19 +44,19 @@
     "error": "Remote end closed connection without response",
     "method": "steps/toolCallRequest",
     "session_id": "6adadf31-7822-57b1-8d85-b7e7a7bd660b",
-    "timestamp": "2026-12-26T13:43:12.428Z"
+    "timestamp": "2026-12-27T05:44:47.068Z"
    }
   ],
   "envelopes": [
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "772bcdb9-6226-4ba2-a2b8-d4da566f8f89",
+     "id": "23f77698-ad93-45f9-9de4-9c7b99555854",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "ab1c51ca-79d6-490f-8ee9-dbd1530c1867",
-      "timestamp": "2026-12-26T13:43:06.343Z",
+      "request_id": "a4215adf-53a8-4b29-94f4-3feadeb6e069",
+      "timestamp": "2026-12-27T05:44:43.206Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "6adadf31-7822-57b1-8d85-b7e7a7bd660b",
@@ -86,7 +86,7 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "HiKcTLvrXqPOzQnCqQVsVFiylq0NupcsHksO150SqUw=",
+       "value": "z8Gsar4lJSTswrMh9wZPO1Bz4WeHjm3rzs1VAOLX3DY=",
        "key_id": "lab"
       }
      }
@@ -107,13 +107,13 @@
   "tool_messages": [
    {
     "type": "tool",
-    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "content": "[ACS] Blocked, this attempt did not run the tool: session not started (transport_failure). If the call was tried before, that attempt may have run it, so check before trying again.",
     "status": "error",
     "tool_calls": []
    },
    {
     "type": "tool",
-    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "content": "[ACS] Blocked, this attempt did not run the tool: session not started (transport_failure). If the call was tried before, that attempt may have run it, so check before trying again.",
     "status": "error",
     "tool_calls": []
    }
@@ -142,19 +142,19 @@
     "error": "Remote end closed connection without response",
     "method": "steps/toolCallRequest",
     "session_id": "494451d8-26cc-5a1b-894f-02c52c33b9da",
-    "timestamp": "2026-12-26T13:43:58.687Z"
+    "timestamp": "2026-12-27T05:45:50.922Z"
    }
   ],
   "envelopes": [
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "a260a898-35d1-4e83-adef-f8d5dba847f6",
+     "id": "99b11eb9-0255-4141-b25b-3d58130530eb",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "8e13a9d6-2889-4388-bcc6-dfc608b1b2c2",
-      "timestamp": "2026-12-26T13:43:55.658Z",
+      "request_id": "c9eca3e0-2cc7-433f-9481-53ee8687a7e1",
+      "timestamp": "2026-12-27T05:45:46.509Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "494451d8-26cc-5a1b-894f-02c52c33b9da",
@@ -184,7 +184,7 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "/q//t5Gcmzliqg89MaBpFhzTB3aUQkF0MiivURiOYdY=",
+       "value": "bVOY+qQIQw5qB+iZL/hs2kBElV2rEbAWrBTRoGOBj88=",
        "key_id": "lab"
       }
      }
@@ -205,13 +205,13 @@
   "tool_messages": [
    {
     "type": "tool",
-    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "content": "[ACS] Blocked, this attempt did not run the tool: session not started (transport_failure). If the call was tried before, that attempt may have run it, so check before trying again.",
     "status": "error",
     "tool_calls": []
    },
    {
     "type": "tool",
-    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "content": "[ACS] Blocked, this attempt did not run the tool: session not started (transport_failure). If the call was tried before, that attempt may have run it, so check before trying again.",
     "status": "error",
     "tool_calls": []
    }
@@ -240,19 +240,19 @@
     "error": "Remote end closed connection without response",
     "method": "steps/toolCallRequest",
     "session_id": "6750ed2b-c3dd-582d-a688-13052c9bea43",
-    "timestamp": "2026-12-26T13:44:36.801Z"
+    "timestamp": "2026-12-27T05:46:46.835Z"
    }
   ],
   "envelopes": [
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "cf797731-41e4-4734-80f6-8f7b81be83a8",
+     "id": "00136692-684a-4487-a957-73daca01ffc1",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "c32fd313-9cd0-472d-bf6f-f7cbb6cc2d6c",
-      "timestamp": "2026-12-26T13:44:34.344Z",
+      "request_id": "bfb4db37-61ef-43ed-9445-477d0afc611e",
+      "timestamp": "2026-12-27T05:46:42.987Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "6750ed2b-c3dd-582d-a688-13052c9bea43",
@@ -282,7 +282,7 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "7A1pQFkXx8LkIHhnEaLrMTS2LSNbk2wBTiqOuoA9a7I=",
+       "value": "nv7kL9FRL4Mkz0roo9CFORh2j+EQ7MNEgmHEzfD4zoE=",
        "key_id": "lab"
       }
      }
@@ -303,13 +303,13 @@
   "tool_messages": [
    {
     "type": "tool",
-    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "content": "[ACS] Blocked, this attempt did not run the tool: session not started (transport_failure). If the call was tried before, that attempt may have run it, so check before trying again.",
     "status": "error",
     "tool_calls": []
    },
    {
     "type": "tool",
-    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "content": "[ACS] Blocked, this attempt did not run the tool: session not started (transport_failure). If the call was tried before, that attempt may have run it, so check before trying again.",
     "status": "error",
     "tool_calls": []
    }
@@ -338,19 +338,19 @@
     "error": "Remote end closed connection without response",
     "method": "steps/toolCallRequest",
     "session_id": "414aec8c-37f1-5fe6-8e66-7a28f871ef79",
-    "timestamp": "2026-12-26T13:45:18.581Z"
+    "timestamp": "2026-12-27T05:47:44.667Z"
    }
   ],
   "envelopes": [
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "eba24e86-734e-422c-a5e4-a0cc46b561ee",
+     "id": "40bd5ecc-9fa7-4119-88da-2716e0bece46",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "f1ccae23-9c6a-4b07-bb99-946ea6c94123",
-      "timestamp": "2026-12-26T13:45:15.627Z",
+      "request_id": "7c479dff-9062-4332-8899-7cb7aa7d44f0",
+      "timestamp": "2026-12-27T05:47:41.363Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "414aec8c-37f1-5fe6-8e66-7a28f871ef79",
@@ -380,7 +380,7 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "CPFGX/7Ey7ud6msJ0iGAGrTzjMesehMOuUTDLVmKBRI=",
+       "value": "GqQWTzOgHjaE70U1m1qMU73Gr31gmSK3XcfaS1tXwWU=",
        "key_id": "lab"
       }
      }
@@ -401,13 +401,13 @@
   "tool_messages": [
    {
     "type": "tool",
-    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "content": "[ACS] Blocked, this attempt did not run the tool: session not started (transport_failure). If the call was tried before, that attempt may have run it, so check before trying again.",
     "status": "error",
     "tool_calls": []
    },
    {
     "type": "tool",
-    "content": "[ACS] Blocked, the tool did not run: session not started (transport_failure)",
+    "content": "[ACS] Blocked, this attempt did not run the tool: session not started (transport_failure). If the call was tried before, that attempt may have run it, so check before trying again.",
     "status": "error",
     "tool_calls": []
    }
@@ -436,19 +436,19 @@
     "error": "Remote end closed connection without response",
     "method": "steps/toolCallRequest",
     "session_id": "9a1b9abf-9f82-5a51-9fe0-84f24917731a",
-    "timestamp": "2026-12-26T13:45:55.854Z"
+    "timestamp": "2026-12-27T05:48:35.508Z"
    }
   ],
   "envelopes": [
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "5e617ed1-149a-403c-87c2-dcc945bb1234",
+     "id": "6232e05a-19d6-4c53-b412-8e374710b09c",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "b2592d6b-9726-42a1-a7cb-a82f4f8fb137",
-      "timestamp": "2026-12-26T13:45:52.970Z",
+      "request_id": "3bfe94a6-c0c1-404d-bdb0-a43207de8f0d",
+      "timestamp": "2026-12-27T05:48:32.086Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "9a1b9abf-9f82-5a51-9fe0-84f24917731a",
@@ -478,7 +478,7 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "oxJqOYNTisc0FzOhGaDvzBpSMAJ+DD+LiW8YRCuSyT0=",
+       "value": "iVAv7dG3neoQmj5ILuXFHFJlGNAzPqMNMrcNbqaEAhI=",
        "key_id": "lab"
       }
      }

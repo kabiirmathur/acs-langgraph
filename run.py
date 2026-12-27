@@ -35,6 +35,8 @@ SCENARIOS = {
     "allow": ("allow", {}, [40], ["success"], "Q:allow R:allow"),
     "deny": ("deny", {"refunds": [["pay_A", 5000]]}, [], ["error"], "Q:deny"),
     "modify": ("modify, amount 500 to 100", {"refunds": [["pay_A", 500]]}, [100], ["success"], "Q:modify R:allow"),
+    "invalid_args": ("allow, then the tool refuses the arguments: payment_id is a number",
+                     {"refunds": [[5, 40]]}, [], ["error"], "Q:allow R:allow"),
     "timeout_default": ("answer held past the 5 s limit, default posture", {"hold": REQ}, [], ["error"], "Q:late"),
     "timeout_agent_open": ("same, agent opts into proceed, Guardian says deny",
                            {"hold": REQ, "agent_env": OPEN}, [], ["error"], "Q:late"),
@@ -59,6 +61,8 @@ SCENARIOS = {
     "one_task_second_call": ("crash_second_call with both calls in one LangGraph task (not the prebuilt default)",
                              {"crash": "second_call", "refunds": [A, B], "one_task": True}, [40, 40, 60],
                              ["success", "success"], "Q:allow Q:allow Q:allow Q:allow R:allow R:allow R:allow"),
+    "crash_after_tool_outage": ("agent killed after the tool ran, Guardian down when the thread is resumed",
+                                {"crash": "ran", "outage_on_resume": True}, [40], ["error"], "Q:allow Q:none"),
     "reply_lost_retry": ("no crash: provider reply lost, tool node has a RetryPolicy()",
                          {"lose_reply": True}, [40, 40], ["success"], "Q:allow R:allow Q:allow R:allow"),
     "derived_before_tool": ("crash_before_tool, request_id derived from the call id",
@@ -211,7 +215,7 @@ def run_once(name, rep):
     env |= {"ACS_HMAC_SECRET": SECRET, "ACS_HMAC_KEY_ID": "lab",
             "ACS_GUARDIAN_STATE_DIR": str(WORK / "guardian"), "ACS_HANDSHAKE_CACHE": str(work / "handshake"),
             "ACS_SESSION_STATE_DIR": str(work / "session")}
-    own = "kill_guardian" in options or "outage_first" in options
+    own = any(k in options for k in ("kill_guardian", "outage_first", "outage_on_resume"))
     guardian = Guardian(env | options.get("guardian_env", {})) if own else shared_guardian(options, env)
     log, audit = [], []
     proxy = start_proxy(guardian, options, log)
@@ -229,6 +233,8 @@ def run_once(name, rep):
         audit += events
         if options.get("crash"):
             assert done.returncode == -signal.SIGKILL, f"agent was not killed: {done.stderr[-800:]}"
+            if options.get("outage_on_resume"):
+                guardian.kill()
             done, events = run_agent({**spec, "crash": None, "message": None}, env)
             audit += events
         assert done.returncode == 0, done.stderr[-1500:]
@@ -304,6 +310,15 @@ def findings(runs):
             checks.append((f"After -32005 in {' and '.join(replayed)}, the agent is told the outcome is unknown, "
                            "never that the tool did not run",
                            all("outcome is unknown" in text and "did not run" not in text for text in said)))
+    invalid = by_name.get("invalid_args")
+    if invalid:
+        checks.append(("In invalid_args, where the tool never ran, the Guardian is told it failed",
+                       all(e["request"]["params"]["payload"]["exit_status"] == "failure"
+                           for r in invalid for e in r["envelopes"] if e["request"]["method"] == RES)))
+    outage = by_name.get("crash_after_tool_outage")
+    if outage:
+        checks.append(("In crash_after_tool_outage, where the refund ran, the agent is never told that the tool did not run",
+                       all("the tool did not run" not in m["content"] for r in outage for m in r["tool_messages"])))
     checks.append(("Every run is one ACS session with one handshake, agent restarts included",
                    all(r["sessions"] == r["handshakes"] == 1 for _, r in runs)))
     return checks

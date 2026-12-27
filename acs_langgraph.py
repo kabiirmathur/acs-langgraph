@@ -84,7 +84,8 @@ class AcsGate:
             self._result(call, request_id, "failure", repr(error), posture)
             raise
         self.on_point("ran", call)
-        withheld = self._result(call, request_id, "success", message.content, posture)
+        withheld = self._result(call, request_id, "failure" if message.status == "error" else "success",
+                                message.content, posture)
         self.on_point("reported", call)
         if withheld:
             return ToolMessage(f"[ACS] The tool ran, but its result was withheld: {withheld}",
@@ -119,5 +120,7 @@ class AcsGate:
 
     @staticmethod
     def _blocked(call, reason):
-        return ToolMessage(f"[ACS] Blocked, the tool did not run: {reason}",
+        # This hook can't see whether the call was tried before a crash or a retry, so it speaks for this attempt only.
+        return ToolMessage(f"[ACS] Blocked, this attempt did not run the tool: {reason}. If the call was tried before, "
+                           "that attempt may have run it, so check before trying again.",
                            name=call["name"], tool_call_id=call["id"], status="error")

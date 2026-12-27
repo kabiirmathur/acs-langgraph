@@ -9,7 +9,7 @@
   "tool_messages": [
    {
     "type": "tool",
-    "content": "[ACS] Blocked, the tool did not run: deny: This command was blocked because it matches a destructive-shell-command pattern. Policy: destructive_shell_command_blocked, from AGT's stock bundle (agt_stock). Matched at offset 0.",
+    "content": "[ACS] Blocked, this attempt did not run the tool: deny: This command was blocked because it matches a destructive-shell-command pattern. Policy: destructive_shell_command_blocked, from AGT's stock bundle (agt_stock). Matched at offset 0.. If the call was tried before, that attempt may have run it, so check before trying again.",
     "status": "error",
     "tool_calls": []
    }
@@ -26,12 +26,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "2d69bf02-329b-4fb5-95c8-dcc90eed0f1b",
+     "id": "35883aec-c5a9-447a-95c0-030badcd6736",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "437c723c-edca-4642-982c-aa9465505a48",
-      "timestamp": "2026-12-26T13:43:28.922Z",
+      "request_id": "9370982e-b29d-4958-bc88-94ff168126ed",
+      "timestamp": "2026-12-27T05:45:06.312Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "180e0902-75bd-5f1c-bde9-95db52627f87",
@@ -61,14 +61,14 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "reaTEbtmXQfnZ81Vex/TScyuJ2/5ZvObRXttRiSQYRk=",
+       "value": "Mk3DLOpuo9tAcvL7j28ja93AQ8rGNnxkDC0F7XXUDek=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "2d69bf02-329b-4fb5-95c8-dcc90eed0f1b",
+     "id": "35883aec-c5a9-447a-95c0-030badcd6736",
      "result": {
       "negotiated_version": "0.1.0",
       "methods_evaluated": [
@@ -89,7 +89,7 @@
       ],
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "Sy5PvZB48eEi7b7BONVo3nWg8NInoAFU/38WuOS/5/M=",
+       "value": "7TLF+nJ+fHquA6ne9QagiHzKfwKuCpgNxfseBS+hTXo=",
        "key_id": "lab"
       }
      }
@@ -99,12 +99,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "908b05ec-344d-45f2-8ddb-453e95ec0b57",
+     "id": "55ce646a-7772-4ae6-8228-7b509170018c",
      "method": "steps/toolCallRequest",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "de4382a8-973c-4595-87c0-66cd6382a5b0",
-      "timestamp": "2026-12-26T13:43:28.939Z",
+      "request_id": "a1c561a9-ffc2-413e-ac6b-d16e0980b721",
+      "timestamp": "2026-12-27T05:45:06.485Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "180e0902-75bd-5f1c-bde9-95db52627f87",
@@ -122,18 +122,18 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "Tr2CoXje3HkfsJg9MRCfAU8/3sV1OA5EVq5va1kZsGI=",
+       "value": "Ue6Mo7+IdxKqi4sxCQ6Ft+lbhUVBROg4cXkb0TkfwSs=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "908b05ec-344d-45f2-8ddb-453e95ec0b57",
+     "id": "55ce646a-7772-4ae6-8228-7b509170018c",
      "result": {
       "type": "final",
       "acs_version": "0.1.0",
-      "request_id": "de4382a8-973c-4595-87c0-66cd6382a5b0",
+      "request_id": "a1c561a9-ffc2-413e-ac6b-d16e0980b721",
       "decision": "deny",
       "reasoning": "This command was blocked because it matches a destructive-shell-command pattern. Policy: destructive_shell_command_blocked, from AGT's stock bundle (agt_stock). Matched at offset 0.",
       "reason_codes": [
@@ -148,10 +148,10 @@
       "metadata": {
        "evaluator": "deterministic"
       },
-      "chain_hash": "f31005b9b26ea7c2538d31e7da1bfd27ace90b67c60a3371cacb7e59f198da3f",
+      "chain_hash": "2e1f491535071a67eb7a02a5c6742745611d0190f4b1b2f971574c20ca60898d",
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "5WIjeVAKOsk32cJWSsZOwuR2d3ptnhAXstHb6D915jA=",
+       "value": "/KWTePGp0r7LpAQa1bKARs/318bcFgIQa+jHbX5I0g8=",
        "key_id": "lab"
       }
      }
@@ -171,7 +171,7 @@
   "tool_messages": [
    {
     "type": "tool",
-    "content": "[ACS] Blocked, the tool did not run: deny: This command was blocked because it matches a destructive-shell-command pattern. Policy: destructive_shell_command_blocked, from AGT's stock bundle (agt_stock). Matched at offset 0.",
+    "content": "[ACS] Blocked, this attempt did not run the tool: deny: This command was blocked because it matches a destructive-shell-command pattern. Policy: destructive_shell_command_blocked, from AGT's stock bundle (agt_stock). Matched at offset 0.. If the call was tried before, that attempt may have run it, so check before trying again.",
     "status": "error",
     "tool_calls": []
    }
@@ -188,12 +188,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "942d8f7d-bb6e-4eed-860f-84b0de4ad0b4",
+     "id": "7fe144ae-4e9c-466a-bda0-9d1b8dafd8de",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "22b3af22-836a-49c6-802d-4a198d02e445",
-      "timestamp": "2026-12-26T13:44:09.589Z",
+      "request_id": "5bee109c-7113-4aca-8ed0-6bdecd42b089",
+      "timestamp": "2026-12-27T05:46:05.006Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "10829448-485a-5567-9f66-7632d9adb9a0",
@@ -223,14 +223,14 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "yScNoYblTIzZ9NuYiDuXl5+wptNUQKVCy0AHHvv6i0A=",
+       "value": "PsYD9Ssx/tFhrrGe2jwizifvC7BJrQ2LMi78yH9+Z+s=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "942d8f7d-bb6e-4eed-860f-84b0de4ad0b4",
+     "id": "7fe144ae-4e9c-466a-bda0-9d1b8dafd8de",
      "result": {
       "negotiated_version": "0.1.0",
       "methods_evaluated": [
@@ -251,7 +251,7 @@
       ],
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "JPRjEBm17h0LvzzK1wt51PjYZ0AsUTM0UJFAFHgD304=",
+       "value": "OWcmm4t7mOVWlLp9OViPiu3TquvWGPIEKb22OIfXhBM=",
        "key_id": "lab"
       }
      }
@@ -261,12 +261,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "63810f1f-9a2e-4559-9dbc-854837e46bd4",
+     "id": "28a14276-ea6d-42b3-9624-162f4c3fee2a",
      "method": "steps/toolCallRequest",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "5dc132ac-5cb1-4ed2-855c-16aaf52a61d9",
-      "timestamp": "2026-12-26T13:44:09.607Z",
+      "request_id": "a08a9fc6-a39a-4ffa-ae61-6595810d456f",
+      "timestamp": "2026-12-27T05:46:05.023Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "10829448-485a-5567-9f66-7632d9adb9a0",
@@ -284,18 +284,18 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "MXfpWvQwv18XvPVLRB2RQGICmU5YZHZSDiibTANWR04=",
+       "value": "XqZCyCD5YYxru2CeBkEu0HWn4QwxwAeeb+U+LbyIUeM=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "63810f1f-9a2e-4559-9dbc-854837e46bd4",
+     "id": "28a14276-ea6d-42b3-9624-162f4c3fee2a",
      "result": {
       "type": "final",
       "acs_version": "0.1.0",
-      "request_id": "5dc132ac-5cb1-4ed2-855c-16aaf52a61d9",
+      "request_id": "a08a9fc6-a39a-4ffa-ae61-6595810d456f",
       "decision": "deny",
       "reasoning": "This command was blocked because it matches a destructive-shell-command pattern. Policy: destructive_shell_command_blocked, from AGT's stock bundle (agt_stock). Matched at offset 0.",
       "reason_codes": [
@@ -310,10 +310,10 @@
       "metadata": {
        "evaluator": "deterministic"
       },
-      "chain_hash": "b280e87e763940815529751f71cc54c045a290de49cecc54d422529e61e4bd54",
+      "chain_hash": "718b934c0ae88a78f231deabe06c896a81c89210bbc025c34ca554ba5d98d928",
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "v09u658GXAOR/u4xwEb43gDigMr3bDyBN0mgjLVcoW8=",
+       "value": "QO1/57Ce1wax+1AKeScANdQhmo9qIW2Pok+jGBxTCW8=",
        "key_id": "lab"
       }
      }
@@ -333,7 +333,7 @@
   "tool_messages": [
    {
     "type": "tool",
-    "content": "[ACS] Blocked, the tool did not run: deny: This command was blocked because it matches a destructive-shell-command pattern. Policy: destructive_shell_command_blocked, from AGT's stock bundle (agt_stock). Matched at offset 0.",
+    "content": "[ACS] Blocked, this attempt did not run the tool: deny: This command was blocked because it matches a destructive-shell-command pattern. Policy: destructive_shell_command_blocked, from AGT's stock bundle (agt_stock). Matched at offset 0.. If the call was tried before, that attempt may have run it, so check before trying again.",
     "status": "error",
     "tool_calls": []
    }
@@ -350,12 +350,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "7314f35d-66cf-4dd7-910a-27fc065d6c32",
+     "id": "d2b91ce0-1f94-4fb8-8d37-c31f24cc07ec",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "697f50eb-6edd-43b8-97db-bb192cb8e66d",
-      "timestamp": "2026-12-26T13:44:46.557Z",
+      "request_id": "5d32d76e-7efb-43ee-8768-ca0d981c1956",
+      "timestamp": "2026-12-27T05:47:01.739Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "5f1f7f1e-b89c-5241-8caa-08c52b71c8bb",
@@ -385,14 +385,14 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "/6FwO6IgV71Y14AzQ1QrkeEeNF6CEPOXxB6s8wbH914=",
+       "value": "2JqTdYu41JpL1VoN1V3b7OJF5ql3esxg4zXMWdnBNcs=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "7314f35d-66cf-4dd7-910a-27fc065d6c32",
+     "id": "d2b91ce0-1f94-4fb8-8d37-c31f24cc07ec",
      "result": {
       "negotiated_version": "0.1.0",
       "methods_evaluated": [
@@ -413,7 +413,7 @@
       ],
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "Uh7UHHIUfuqBBcXC5ki3PmwXJtjf2JvVA+O6SK5+MJw=",
+       "value": "GVqe85XUX2gLk335vDqjRkcDSTAZRzMuK/lKRQEjP9M=",
        "key_id": "lab"
       }
      }
@@ -423,12 +423,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "1dd4a249-f302-4bf2-bd3b-3920856ec2da",
+     "id": "915a16a8-69bf-4acf-9195-5d87b459cf5a",
      "method": "steps/toolCallRequest",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "522f550e-7aeb-4aa0-851f-a541dc702c62",
-      "timestamp": "2026-12-26T13:44:46.571Z",
+      "request_id": "7da07f31-c9ce-4eef-915e-ed2877db6b69",
+      "timestamp": "2026-12-27T05:47:01.768Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "5f1f7f1e-b89c-5241-8caa-08c52b71c8bb",
@@ -446,18 +446,18 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "7qIlsnrP0EKsOS+v/hMocEVkYI/nA6vjO13luGZZxd0=",
+       "value": "H4JfhOWnLGLh8CQms1rOvBA7zwvC+oAZ/dvt1GCr+yw=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "1dd4a249-f302-4bf2-bd3b-3920856ec2da",
+     "id": "915a16a8-69bf-4acf-9195-5d87b459cf5a",
      "result": {
       "type": "final",
       "acs_version": "0.1.0",
-      "request_id": "522f550e-7aeb-4aa0-851f-a541dc702c62",
+      "request_id": "7da07f31-c9ce-4eef-915e-ed2877db6b69",
       "decision": "deny",
       "reasoning": "This command was blocked because it matches a destructive-shell-command pattern. Policy: destructive_shell_command_blocked, from AGT's stock bundle (agt_stock). Matched at offset 0.",
       "reason_codes": [
@@ -472,10 +472,10 @@
       "metadata": {
        "evaluator": "deterministic"
       },
-      "chain_hash": "e3b343d9ed90f2d3ddada68c53e9dc21ac7f1cce80c816401881e13e729c3c58",
+      "chain_hash": "85ea569e5fa0bfec3c97c84dd37eb0c1aa6c7b4451cacb2bcb68b1efe64e5bee",
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "a06Z8KXh5j4/77VnpvmAbd+YvwDCJTMD9QwFtZlZIAs=",
+       "value": "z0cUP6lE9telM+14m0+mU1cAA6bB/dg77mFza3Io5Lk=",
        "key_id": "lab"
       }
      }
@@ -495,7 +495,7 @@
   "tool_messages": [
    {
     "type": "tool",
-    "content": "[ACS] Blocked, the tool did not run: deny: This command was blocked because it matches a destructive-shell-command pattern. Policy: destructive_shell_command_blocked, from AGT's stock bundle (agt_stock). Matched at offset 0.",
+    "content": "[ACS] Blocked, this attempt did not run the tool: deny: This command was blocked because it matches a destructive-shell-command pattern. Policy: destructive_shell_command_blocked, from AGT's stock bundle (agt_stock). Matched at offset 0.. If the call was tried before, that attempt may have run it, so check before trying again.",
     "status": "error",
     "tool_calls": []
    }
@@ -512,12 +512,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "e5d77437-3449-4eda-a767-d41d8c6317ad",
+     "id": "cb522790-ba47-4e1a-8fb5-ec55b746c266",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "54e1f677-382c-4307-be1e-b3aaec282910",
-      "timestamp": "2026-12-26T13:45:27.435Z",
+      "request_id": "d7daace0-e7dc-46f8-be78-7f4f7c740d16",
+      "timestamp": "2026-12-27T05:47:59.334Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "21966130-a6cb-5e8a-8ecb-f14611fd30a9",
@@ -547,14 +547,14 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "tE30A6FP0AvnEMUBfK77zasuLYScJjHYgfueBKwHw/I=",
+       "value": "x/aFqLG2BVrTAVKATDx4fMj4CdBJ1ke1smKa5pcmhCQ=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "e5d77437-3449-4eda-a767-d41d8c6317ad",
+     "id": "cb522790-ba47-4e1a-8fb5-ec55b746c266",
      "result": {
       "negotiated_version": "0.1.0",
       "methods_evaluated": [
@@ -575,7 +575,7 @@
       ],
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "F/xOBnNYqkaOixsMu3bqnHpo5Cra+spClTxjxa8IAVs=",
+       "value": "acZ8Q2dhU4617/Za75Mt5GmDnAfbzLCy56crdAsoRMM=",
        "key_id": "lab"
       }
      }
@@ -585,12 +585,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "fbb13265-d6fb-4ac8-b81f-fe4a7f00d7b9",
+     "id": "913918d0-f9f7-4b65-a519-06e0c3c2c52f",
      "method": "steps/toolCallRequest",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "7ce63a93-4a75-4e46-b997-fd18f04b8039",
-      "timestamp": "2026-12-26T13:45:27.450Z",
+      "request_id": "e7391698-009f-4470-bace-fe228677c2e4",
+      "timestamp": "2026-12-27T05:47:59.349Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "21966130-a6cb-5e8a-8ecb-f14611fd30a9",
@@ -608,18 +608,18 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "3a3mSxx6ILBv9vJoVlPD1w0XMiNJNlE4CpvjAVLGPyY=",
+       "value": "zwFepjl/N2bnB/lW91OyrEm+G6TX8j1OHLo86f2bMNw=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "fbb13265-d6fb-4ac8-b81f-fe4a7f00d7b9",
+     "id": "913918d0-f9f7-4b65-a519-06e0c3c2c52f",
      "result": {
       "type": "final",
       "acs_version": "0.1.0",
-      "request_id": "7ce63a93-4a75-4e46-b997-fd18f04b8039",
+      "request_id": "e7391698-009f-4470-bace-fe228677c2e4",
       "decision": "deny",
       "reasoning": "This command was blocked because it matches a destructive-shell-command pattern. Policy: destructive_shell_command_blocked, from AGT's stock bundle (agt_stock). Matched at offset 0.",
       "reason_codes": [
@@ -634,10 +634,10 @@
       "metadata": {
        "evaluator": "deterministic"
       },
-      "chain_hash": "6d041ce83b9ad860830330f2fc69a97969bf2ce16bc050e293a396a18306639a",
+      "chain_hash": "b96af5a6622ce586be7b05f1bf47f1f2e6fbb2085746ad66799a65d21d748400",
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "QXxTDO7mPKadX+nRYuFOTepXVB5pX2VFNwyLlStf/tY=",
+       "value": "n5uFyDxUpVK5+CN00jc2b5dAuQMUup1grZvptVqbk1I=",
        "key_id": "lab"
       }
      }
@@ -657,7 +657,7 @@
   "tool_messages": [
    {
     "type": "tool",
-    "content": "[ACS] Blocked, the tool did not run: deny: This command was blocked because it matches a destructive-shell-command pattern. Policy: destructive_shell_command_blocked, from AGT's stock bundle (agt_stock). Matched at offset 0.",
+    "content": "[ACS] Blocked, this attempt did not run the tool: deny: This command was blocked because it matches a destructive-shell-command pattern. Policy: destructive_shell_command_blocked, from AGT's stock bundle (agt_stock). Matched at offset 0.. If the call was tried before, that attempt may have run it, so check before trying again.",
     "status": "error",
     "tool_calls": []
    }
@@ -674,12 +674,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "41dea897-cdbc-49cd-ba72-7474e3e6237a",
+     "id": "39ae68b3-a2f5-445d-bc76-de90e2c7cdb9",
      "method": "handshake/hello",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "4e865f9c-9b77-405f-b633-57d518ad8f65",
-      "timestamp": "2026-12-26T13:46:05.542Z",
+      "request_id": "66b6c24b-900d-4f1d-8409-bfff7642e4eb",
+      "timestamp": "2026-12-27T05:48:48.828Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "dd6bf6a4-9502-55ca-8526-ed90347c6e35",
@@ -709,14 +709,14 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "LWfhZ6pJGRBMAsNp1ZtQQCO+ugRiAE1+U1tDh/f361c=",
+       "value": "qOWp5i22G/JD1LedyYhxX955LA71OvN+YN2MG+Noku8=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "41dea897-cdbc-49cd-ba72-7474e3e6237a",
+     "id": "39ae68b3-a2f5-445d-bc76-de90e2c7cdb9",
      "result": {
       "negotiated_version": "0.1.0",
       "methods_evaluated": [
@@ -737,7 +737,7 @@
       ],
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "MRACZ4j1OMhfLb5fEZcgsdMu1fWatYVTjtK6kQGdEWc=",
+       "value": "6kiQ0l7POxi6aaSf0T9g6j6tfnPPz0VfFCUVEr27gqA=",
        "key_id": "lab"
       }
      }
@@ -747,12 +747,12 @@
    {
     "request": {
      "jsonrpc": "2.0",
-     "id": "274308fb-e6dc-4e3e-ab05-973f6fb5983a",
+     "id": "2c379b49-4a86-4b97-afa7-5ff60dd9e65f",
      "method": "steps/toolCallRequest",
      "params": {
       "acs_version": "0.1.0",
-      "request_id": "e696f2e2-30e6-4c96-84c6-e987e948f3d7",
-      "timestamp": "2026-12-26T13:46:05.571Z",
+      "request_id": "27f2bc7c-0d1a-4427-b9c8-f462f032ab28",
+      "timestamp": "2026-12-27T05:48:48.849Z",
       "metadata": {
        "agent_id": "langgraph:refund-agent",
        "session_id": "dd6bf6a4-9502-55ca-8526-ed90347c6e35",
@@ -770,18 +770,18 @@
       },
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "wkZnWD//toGoX2U8oFIwr20Wt1P9brsSscF9uBy1xfs=",
+       "value": "8nFJ5t1uwn7EqWOZ7SSIuZXK18sMUKvzwuW4ulymyDQ=",
        "key_id": "lab"
       }
      }
     },
     "response": {
      "jsonrpc": "2.0",
-     "id": "274308fb-e6dc-4e3e-ab05-973f6fb5983a",
+     "id": "2c379b49-4a86-4b97-afa7-5ff60dd9e65f",
      "result": {
       "type": "final",
       "acs_version": "0.1.0",
-      "request_id": "e696f2e2-30e6-4c96-84c6-e987e948f3d7",
+      "request_id": "27f2bc7c-0d1a-4427-b9c8-f462f032ab28",
       "decision": "deny",
       "reasoning": "This command was blocked because it matches a destructive-shell-command pattern. Policy: destructive_shell_command_blocked, from AGT's stock bundle (agt_stock). Matched at offset 0.",
       "reason_codes": [
@@ -796,10 +796,10 @@
       "metadata": {
        "evaluator": "deterministic"
       },
-      "chain_hash": "f5c30e6d29bbfa31374446172688e77a6291bfe6fa7c8e14aba9df9eface2a41",
+      "chain_hash": "e321807a70b8a65d145fc72f1b160bc27acc12499933d66a17d2b2e18d12ac37",
       "signature": {
        "algorithm": "HMAC-SHA256",
-       "value": "JxaRPsTdW4iD9/a0Xd2wpWh84/qvJS43XKPi3pC9gqw=",
+       "value": "L0YPM7gh3wJq47xOHnNvP3gtEwHC3q7BOcNL6GJba4s=",
        "key_id": "lab"
       }
      }
